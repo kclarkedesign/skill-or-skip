@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-# Skill or Skip, by Kirk Clarke
+# Skill or Skip
+# Copyright (c) 2026 Kirk Clarke
 # https://github.com/kclarkedesign/skill-or-skip | https://www.youtube.com/@kirkclarkebuilds
 # SPDX-License-Identifier: MIT
 """Everything that should pass before a change is merged: python3 scripts/check.py. No model is called.
@@ -8,7 +9,7 @@
 2. Every .json file parses.
 3. No published file holds a real home-folder path or something shaped like a key.
 4. Each video's report.html matches what report.py makes from its results.json.
-5. Every script starts with the credit and license lines.
+5. Every script starts with the copyright and license lines.
 """
 from __future__ import annotations
 
@@ -37,8 +38,8 @@ def main() -> int:
     for path in files():
         name = path.relative_to(ROOT).as_posix()
         text = path.read_text(encoding="utf-8", errors="replace")
-        if path.suffix in {".py", ".ps1"} and not all(s in text[:400] for s in ("by Kirk Clarke", "SPDX-License-Identifier: MIT")):
-            problems.append(f"{name}: missing the credit and license lines at the top")
+        if path.suffix in {".py", ".ps1"} and not all(s in text[:400] for s in ("Kirk Clarke", "Copyright (c)", "SPDX-License-Identifier: MIT")):
+            problems.append(f"{name}: missing the copyright and license lines at the top")
         if path.suffix == ".json":
             try:
                 json.loads(text)

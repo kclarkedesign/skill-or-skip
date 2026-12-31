@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-# Skill or Skip, by Kirk Clarke
+# Skill or Skip
+# Copyright (c) 2026 Kirk Clarke
 # https://github.com/kclarkedesign/skill-or-skip | https://www.youtube.com/@kirkclarkebuilds
 # SPDX-License-Identifier: MIT
 """Checks for bugs found while building this. No model is called (dry-run provider only). Run: python3 selftest.py

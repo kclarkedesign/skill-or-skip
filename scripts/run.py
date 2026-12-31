@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-# Skill or Skip, by Kirk Clarke
+# Skill or Skip
+# Copyright (c) 2026 Kirk Clarke
 # https://github.com/kclarkedesign/skill-or-skip | https://www.youtube.com/@kirkclarkebuilds
 # SPDX-License-Identifier: MIT
 """Run every test case on every model, with and without the skill.
