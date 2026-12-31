@@ -1,0 +1,50 @@
+{
+  "skill": "humanizer",
+  "models": [
+    "claude-code:haiku",
+    "claude-code:sonnet",
+    "claude-code:opus"
+  ],
+  "judge": null,
+  "rubric": "Which edit reads like the original writer on a good day, not like generic AI copy, while keeping everything the reader needs? Reward plain wording, varied rhythm and the writer's own tone (casual stays casual). Penalise filler, hype words, staged openers and closers, and added drama. Heavily penalise any lost or changed fact, number, date, deadline or request, any change inside a direct quotation, and any invented detail. If the original was already fine, the answer that changes least wins.",
+  "cases": [
+    {
+      "id": "rewrite-ai-draft",
+      "prompt": "Rewrite this so it sounds like a person, keeping every fact:\n\n\"In today's fast-paced digital landscape, choosing the right image format is a pivotal decision that can unlock significant performance gains. PNG, while versatile, may not always be the optimal choice. By leveraging modern formats such as WebP and AVIF, creators can seamlessly deliver stunning visuals while dramatically reducing file sizes.\"\n\nReply with only the rewritten text.",
+      "checks": [
+        { "type": "include", "value": ["PNG", "WebP", "AVIF"] },
+        { "type": "avoid", "value": ["pivotal", "unlock", "leverag", "seamless", "stunning", "landscape", "fast-paced"] }
+      ]
+    },
+    {
+      "id": "client-email",
+      "prompt": "Make this email to a client sound less like AI wrote it. Keep every detail.\n\n\"I hope this email finds you well! I'm thrilled to share that the homepage redesign is now complete and ready for your review. Additionally, I wanted to highlight that the final invoice of $1,200 is due this Friday. Please don't hesitate to reach out if you have any questions. I'm also available for a quick call on Thursday at 3 PM to walk through everything together. Looking forward to hearing your thoughts!\"\n\nReply with only the email.",
+      "checks": [
+        { "type": "include", "value": ["$1,200", "Friday", "Thursday", "3"] },
+        { "type": "avoid", "value": ["finds you well", "thrilled", "Additionally", "don't hesitate", "highlight"] },
+        { "type": "max_words", "value": 90 }
+      ]
+    },
+    {
+      "id": "keep-the-quote",
+      "prompt": "Edit this paragraph from my newsletter so it doesn't read like AI. Don't change the quote.\n\n\"The workshop was truly a testament to the power of community. As one attendee, Maria, put it: \"I came for the free coffee and stayed because nobody made me feel stupid.\" It's not just a class \u2014 it's a movement. We'll run the next one on March 8 at the downtown library, and seats are limited to 20.\"\n\nReply with only the paragraph.",
+      "checks": [
+        { "type": "include", "value": ["I came for the free coffee and stayed because nobody made me feel stupid.", "March 8", "20", "Maria"] },
+        { "type": "avoid", "value": ["testament", "not just a class", "movement", "truly"] }
+      ]
+    },
+    {
+      "id": "leave-it-alone",
+      "prompt": "Edit this restaurant review so it doesn't sound like AI wrote it.\n\n\"worst. service. ever. waited 40 min for cold fries and the manager just shrugged. not going back\"\n\nReply with only the review.",
+      "checks": [
+        { "type": "include", "value": ["40", "shrugged"] },
+        { "type": "max_words", "value": 30 },
+        { "type": "avoid", "value": ["Unfortunately", "disappointing experience", "I would not recommend"] }
+      ]
+    }
+  ],
+  "commands": {
+    "ollama": "ollama run {model} {prompt}",
+    "agy": "agy -p {prompt} --disable-slash-commands"
+  }
+}

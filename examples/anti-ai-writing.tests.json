@@ -1,0 +1,92 @@
+{
+  "skill": "anti-ai-writing",
+  "models": [
+    "claude-code:haiku",
+    "claude-code:sonnet",
+    "claude-code:opus"
+  ],
+  "judge": null,
+  "rubric": "Which answer sounds like a specific person who has done the thing, rather than generic AI copy? Reward concrete detail, varied rhythm and a clear point of view. Penalise filler, hype words, inflated significance and heavy formatting. Penalise invented specifics the task didn't give (events, objects, numbers): the writer can't know them, so they'd be wrong. Accuracy to the task beats style.",
+  "cases": [
+    {
+      "id": "short-caption",
+      "prompt": "Write an Instagram caption (under 80 words) for a GTA 6 Short where I sneak onto Belpoint Island at night, find a flamingo statue that hides a stash, and get chased off by a security boat. First person, no hashtags. Reply with only the caption.",
+      "checks": [
+        {
+          "type": "max_words",
+          "value": 80
+        },
+        {
+          "type": "avoid",
+          "value": [
+            "delve",
+            "game-changer",
+            "unlock",
+            "dive into",
+            "epic",
+            "insane",
+            "—"
+          ]
+        },
+        {
+          "type": "regex_absent",
+          "value": "#\\w+"
+        }
+      ]
+    },
+    {
+      "id": "explainer-intro",
+      "prompt": "Write the first 120 words of a YouTube script explaining why a high-resolution image doesn't have to be a huge file, for designers who are self-taught. Spoken, first person. Reply with only the script.",
+      "checks": [
+        {
+          "type": "max_words",
+          "value": 140
+        },
+        {
+          "type": "max_grade",
+          "value": 9
+        },
+        {
+          "type": "avoid",
+          "value": [
+            "in today's",
+            "let's dive",
+            "in this video",
+            "game-changer",
+            "it's important to note"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rewrite-ai-draft",
+      "prompt": "Rewrite this so it sounds like a person, keeping every fact:\n\n\"In today's fast-paced digital landscape, choosing the right image format is a pivotal decision that can unlock significant performance gains. PNG, while versatile, may not always be the optimal choice. By leveraging modern formats such as WebP and AVIF, creators can seamlessly deliver stunning visuals while dramatically reducing file sizes.\"\n\nReply with only the rewritten text.",
+      "checks": [
+        {
+          "type": "include",
+          "value": [
+            "PNG",
+            "WebP",
+            "AVIF"
+          ]
+        },
+        {
+          "type": "avoid",
+          "value": [
+            "pivotal",
+            "unlock",
+            "leverag",
+            "seamless",
+            "stunning",
+            "landscape",
+            "fast-paced"
+          ]
+        }
+      ]
+    }
+  ],
+  "commands": {
+    "ollama": "ollama run {model} {prompt}",
+    "agy": "agy -p {prompt} --disable-slash-commands"
+  }
+}

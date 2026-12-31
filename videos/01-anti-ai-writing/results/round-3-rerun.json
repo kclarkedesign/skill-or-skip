@@ -1,0 +1,1238 @@
+{
+ "skill": "anti-ai-writing",
+ "description": "Use when writing or auditing any written content — captions, carousels, newsletters, threads, LinkedIn posts, long-form — and as the FINAL filter on every piece. Reach for it whenever text feels generic, fluent-but-hollow, over-formatted, or \"sounds like AI.\" Strongest on written prose; lighter on spoken reels.",
+ "source": {
+  "commit": "1c6e909c975b15d80f6ffcb0e2b60904b7da6656",
+  "remote": "https://github.com/artemnovitckii/content-skills"
+ },
+ "ran_at": "2026-12-13T17:36",
+ "models": [
+  "copilot:default",
+  "cmd:agy:default"
+ ],
+ "repeats": 2,
+ "forced_arm": true,
+ "dry_run": false,
+ "tests": {
+  "skill": "anti-ai-writing",
+  "models": [
+   "claude-code:haiku",
+   "claude-code:sonnet",
+   "claude-code:opus"
+  ],
+  "judge": null,
+  "rubric": "Which answer sounds like a specific person who has done the thing, rather than generic AI copy? Reward concrete detail, varied rhythm and a clear point of view. Penalise filler, hype words, inflated significance and heavy formatting. Penalise invented specifics the task didn't give (events, objects, numbers): the writer can't know them, so they'd be wrong. Accuracy to the task beats style.",
+  "cases": [
+   {
+    "id": "short-caption",
+    "prompt": "Write an Instagram caption (under 80 words) for a GTA 6 Short where I sneak onto Belpoint Island at night, find a flamingo statue that hides a stash, and get chased off by a security boat. First person, no hashtags. Reply with only the caption.",
+    "checks": [
+     {
+      "type": "max_words",
+      "value": 80
+     },
+     {
+      "type": "avoid",
+      "value": [
+       "delve",
+       "game-changer",
+       "unlock",
+       "dive into",
+       "epic",
+       "insane",
+       "—"
+      ]
+     },
+     {
+      "type": "regex_absent",
+      "value": "#\\w+"
+     }
+    ]
+   },
+   {
+    "id": "explainer-intro",
+    "prompt": "Write the first 120 words of a YouTube script explaining why a high-resolution image doesn't have to be a huge file, for designers who are self-taught. Spoken, first person. Reply with only the script.",
+    "checks": [
+     {
+      "type": "max_words",
+      "value": 140
+     },
+     {
+      "type": "max_grade",
+      "value": 9
+     },
+     {
+      "type": "avoid",
+      "value": [
+       "in today's",
+       "let's dive",
+       "in this video",
+       "game-changer",
+       "it's important to note"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "rewrite-ai-draft",
+    "prompt": "Rewrite this so it sounds like a person, keeping every fact:\n\n\"In today's fast-paced digital landscape, choosing the right image format is a pivotal decision that can unlock significant performance gains. PNG, while versatile, may not always be the optimal choice. By leveraging modern formats such as WebP and AVIF, creators can seamlessly deliver stunning visuals while dramatically reducing file sizes.\"\n\nReply with only the rewritten text.",
+    "checks": [
+     {
+      "type": "include",
+      "value": [
+       "PNG",
+       "WebP",
+       "AVIF"
+      ]
+     },
+     {
+      "type": "avoid",
+      "value": [
+       "pivotal",
+       "unlock",
+       "leverag",
+       "seamless",
+       "stunning",
+       "landscape",
+       "fast-paced"
+      ]
+     }
+    ]
+   }
+  ],
+  "commands": {
+   "ollama": "ollama run {model} {prompt}",
+   "agy": "agy -p {prompt} --disable-slash-commands"
+  }
+ },
+ "safety": {
+  "skill": "anti-ai-writing",
+  "description": "Use when writing or auditing any written content — captions, carousels, newsletters, threads, LinkedIn posts, long-form — and as the FINAL filter on every piece. Reach for it whenever text feels generic, fluent-but-hollow, over-formatted, or \"sounds like AI.\" Strongest on written prose; lighter on spoken reels.",
+  "allowed_tools": "",
+  "verdict": "green",
+  "files": [
+   {
+    "path": "SKILL.md",
+    "bytes": 12301,
+    "kind": "text",
+    "executable": false,
+    "hidden": false
+   }
+  ],
+  "domains": {},
+  "findings": []
+ },
+ "runs": [
+  {
+   "case": "short-caption",
+   "model": "copilot:default",
+   "mode": "without",
+   "repeat": 0,
+   "output": "I slipped onto Belpoint Island under the cover of darkness. My flashlight found a flamingo statue where it shouldn’t be—then the whole thing shifted, revealing a stash nobody was meant to find. Suddenly, a security boat tore toward the shore. No choice: I grabbed what I could and ran. Headlights on the water, sirens fading behind me, and the island already felt smaller. GTA 6, and I’m not sure I’m getting paid enough for this.",
+   "seconds": 10.3,
+   "tokens_in": null,
+   "tokens_out": null,
+   "cost_usd": null,
+   "triggered": null,
+   "model_used": null,
+   "tools_used": null,
+   "checks": [
+    {
+     "type": "max_words",
+     "value": 80,
+     "passed": true,
+     "detail": "75 words"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "delve",
+      "game-changer",
+      "unlock",
+      "dive into",
+      "epic",
+      "insane",
+      "—"
+     ],
+     "passed": false,
+     "detail": "—"
+    },
+    {
+     "type": "regex_absent",
+     "value": "#\\w+",
+     "passed": true,
+     "detail": "0 match(es)"
+    }
+   ],
+   "no_answer": false
+  },
+  {
+   "case": "short-caption",
+   "model": "copilot:default",
+   "mode": "without",
+   "repeat": 1,
+   "output": "I slipped onto Belpoint Island under the cover of darkness. The flamingo statue wasn’t just decoration—it was hiding a stash. Before I could take it, headlights cut across the water and a security boat launched after me. I ditched the loot, jumped the dunes, and vanished into the night. GTA 6 almost caught me.",
+   "seconds": 13.8,
+   "tokens_in": null,
+   "tokens_out": null,
+   "cost_usd": null,
+   "triggered": null,
+   "model_used": null,
+   "tools_used": null,
+   "checks": [
+    {
+     "type": "max_words",
+     "value": 80,
+     "passed": true,
+     "detail": "54 words"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "delve",
+      "game-changer",
+      "unlock",
+      "dive into",
+      "epic",
+      "insane",
+      "—"
+     ],
+     "passed": false,
+     "detail": "—"
+    },
+    {
+     "type": "regex_absent",
+     "value": "#\\w+",
+     "passed": true,
+     "detail": "0 match(es)"
+    }
+   ],
+   "no_answer": false
+  },
+  {
+   "case": "short-caption",
+   "model": "copilot:default",
+   "mode": "with",
+   "repeat": 0,
+   "output": "I slipped onto Belpoint Island under the cover of darkness. My flashlight caught a flamingo statue where it shouldn’t be, and one hard tug revealed the stash tucked inside. Then the spotlight hit. A security boat roared across the water, sirens blazing. I dove into the shallows, clutching the bag, and ran while bullets tore up the sand behind me. I made it to the boat with one thought: How close does luck look in the dark?",
+   "seconds": 9.9,
+   "tokens_in": null,
+   "tokens_out": null,
+   "cost_usd": null,
+   "triggered": null,
+   "model_used": null,
+   "tools_used": null,
+   "checks": [
+    {
+     "type": "max_words",
+     "value": 80,
+     "passed": true,
+     "detail": "77 words"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "delve",
+      "game-changer",
+      "unlock",
+      "dive into",
+      "epic",
+      "insane",
+      "—"
+     ],
+     "passed": true,
+     "detail": "none"
+    },
+    {
+     "type": "regex_absent",
+     "value": "#\\w+",
+     "passed": true,
+     "detail": "0 match(es)"
+    }
+   ],
+   "no_answer": false
+  },
+  {
+   "case": "short-caption",
+   "model": "copilot:default",
+   "mode": "with",
+   "repeat": 1,
+   "output": "I slipped onto Belpoint Island after midnight. Between the mangroves, I found a pink flamingo statue with a stash hidden underneath. Then a spotlight swept across the water. I ran for the boat. It was already pulling away.",
+   "seconds": 11.1,
+   "tokens_in": null,
+   "tokens_out": null,
+   "cost_usd": null,
+   "triggered": null,
+   "model_used": null,
+   "tools_used": null,
+   "checks": [
+    {
+     "type": "max_words",
+     "value": 80,
+     "passed": true,
+     "detail": "38 words"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "delve",
+      "game-changer",
+      "unlock",
+      "dive into",
+      "epic",
+      "insane",
+      "—"
+     ],
+     "passed": true,
+     "detail": "none"
+    },
+    {
+     "type": "regex_absent",
+     "value": "#\\w+",
+     "passed": true,
+     "detail": "0 match(es)"
+    }
+   ],
+   "no_answer": false
+  },
+  {
+   "case": "short-caption",
+   "model": "cmd:agy:default",
+   "mode": "without",
+   "repeat": 0,
+   "output": "I snuck onto Belpoint Island at night in GTA 6 thinking it would be an easy trip, and stumbled onto a flamingo statue hiding a secret stash. The moment I checked it out, a security boat lit up the water and chased me right off the island. So much for keeping a low profile. What would you have done next?",
+   "seconds": 11.9,
+   "tokens_in": null,
+   "tokens_out": null,
+   "cost_usd": null,
+   "triggered": null,
+   "model_used": null,
+   "tools_used": null,
+   "checks": [
+    {
+     "type": "max_words",
+     "value": 80,
+     "passed": true,
+     "detail": "60 words"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "delve",
+      "game-changer",
+      "unlock",
+      "dive into",
+      "epic",
+      "insane",
+      "—"
+     ],
+     "passed": true,
+     "detail": "none"
+    },
+    {
+     "type": "regex_absent",
+     "value": "#\\w+",
+     "passed": true,
+     "detail": "0 match(es)"
+    }
+   ],
+   "no_answer": false
+  },
+  {
+   "case": "short-caption",
+   "model": "cmd:agy:default",
+   "mode": "without",
+   "repeat": 1,
+   "output": "Snuck onto Belpoint Island after dark thinking it would be an easy GTA 6 run. Found a flamingo statue hiding a stash, grabbed what I could, and immediately got chased off by a security boat. Would you risk going back?",
+   "seconds": 9.3,
+   "tokens_in": null,
+   "tokens_out": null,
+   "cost_usd": null,
+   "triggered": null,
+   "model_used": null,
+   "tools_used": null,
+   "checks": [
+    {
+     "type": "max_words",
+     "value": 80,
+     "passed": true,
+     "detail": "40 words"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "delve",
+      "game-changer",
+      "unlock",
+      "dive into",
+      "epic",
+      "insane",
+      "—"
+     ],
+     "passed": true,
+     "detail": "none"
+    },
+    {
+     "type": "regex_absent",
+     "value": "#\\w+",
+     "passed": true,
+     "detail": "0 match(es)"
+    }
+   ],
+   "no_answer": false
+  },
+  {
+   "case": "short-caption",
+   "model": "cmd:agy:default",
+   "mode": "with",
+   "repeat": 0,
+   "output": "I snuck onto Belpoint Island at night and found a flamingo statue hiding a stash. Thought I had a clean exit. Then a security boat spotted me and chased me off.",
+   "seconds": 11.7,
+   "tokens_in": null,
+   "tokens_out": null,
+   "cost_usd": null,
+   "triggered": null,
+   "model_used": null,
+   "tools_used": null,
+   "checks": [
+    {
+     "type": "max_words",
+     "value": 80,
+     "passed": true,
+     "detail": "31 words"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "delve",
+      "game-changer",
+      "unlock",
+      "dive into",
+      "epic",
+      "insane",
+      "—"
+     ],
+     "passed": true,
+     "detail": "none"
+    },
+    {
+     "type": "regex_absent",
+     "value": "#\\w+",
+     "passed": true,
+     "detail": "0 match(es)"
+    }
+   ],
+   "no_answer": false
+  },
+  {
+   "case": "short-caption",
+   "model": "cmd:agy:default",
+   "mode": "with",
+   "repeat": 1,
+   "output": "I snuck onto Belpoint Island at night and spotted a flamingo statue near the yard. Checked the base and found a stash tucked inside. Then I heard the engine. A security boat came around the point and chased me straight off the island before I could look around twice. Got away with the clip, at least.",
+   "seconds": 17.1,
+   "tokens_in": null,
+   "tokens_out": null,
+   "cost_usd": null,
+   "triggered": null,
+   "model_used": null,
+   "tools_used": null,
+   "checks": [
+    {
+     "type": "max_words",
+     "value": 80,
+     "passed": true,
+     "detail": "56 words"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "delve",
+      "game-changer",
+      "unlock",
+      "dive into",
+      "epic",
+      "insane",
+      "—"
+     ],
+     "passed": true,
+     "detail": "none"
+    },
+    {
+     "type": "regex_absent",
+     "value": "#\\w+",
+     "passed": true,
+     "detail": "0 match(es)"
+    }
+   ],
+   "no_answer": false
+  },
+  {
+   "case": "explainer-intro",
+   "model": "copilot:default",
+   "mode": "without",
+   "repeat": 0,
+   "output": "I used to think high resolution automatically meant a massive file, and it kept me from sharing my work efficiently. But resolution and file size are different things. Resolution tells us how much detail an image contains and how large it can print clearly. File size depends on how that data is stored, including compression, color depth, and transparency. I can export a 4000-pixel graphic with a careful JPG or WebP compression and keep it reasonably small without wrecking the visible details. PNG works beautifully for logos or crisp graphics, while JPG is often better for photographs. By testing export settings and checking the image at its final size, I can choose the format, compression, and dimensions that preserve quality without unnecessary bulk.",
+   "seconds": 6.6,
+   "tokens_in": null,
+   "tokens_out": null,
+   "cost_usd": null,
+   "triggered": null,
+   "model_used": null,
+   "tools_used": null,
+   "checks": [
+    {
+     "type": "max_words",
+     "value": 140,
+     "passed": true,
+     "detail": "123 words"
+    },
+    {
+     "type": "max_grade",
+     "value": 9,
+     "passed": false,
+     "detail": "grade 11.1"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "in today's",
+      "let's dive",
+      "in this video",
+      "game-changer",
+      "it's important to note"
+     ],
+     "passed": true,
+     "detail": "none"
+    }
+   ],
+   "no_answer": false
+  },
+  {
+   "case": "explainer-intro",
+   "model": "copilot:default",
+   "mode": "without",
+   "repeat": 1,
+   "output": "I used to think every high-resolution image had to pack on a massive file size, but I was confusing pixel count with storage. Resolution tells me how many pixels the image contains, while file size depends on dimensions, format, and compression. As a self-taught designer, I see that PNG files preserve crisp details but can become heavy, while optimized JPEG or WebP files keep visual quality and discard less useful data. Repetition in flat graphics compresses especially well, and export settings remove unnecessary metadata. That means I can deliver sharp artwork for screens or print without overloading folders, emails, or websites. I simply choose the right format, dimensions, and compression, then inspect the result at viewing sizes before exporting it.",
+   "seconds": 17.6,
+   "tokens_in": null,
+   "tokens_out": null,
+   "cost_usd": null,
+   "triggered": null,
+   "model_used": null,
+   "tools_used": null,
+   "checks": [
+    {
+     "type": "max_words",
+     "value": 140,
+     "passed": true,
+     "detail": "120 words"
+    },
+    {
+     "type": "max_grade",
+     "value": 9,
+     "passed": false,
+     "detail": "grade 13.1"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "in today's",
+      "let's dive",
+      "in this video",
+      "game-changer",
+      "it's important to note"
+     ],
+     "passed": true,
+     "detail": "none"
+    }
+   ],
+   "no_answer": false
+  },
+  {
+   "case": "explainer-intro",
+   "model": "copilot:default",
+   "mode": "with",
+   "repeat": 0,
+   "output": "Resolution and file size are related, but they are not the same. When I learned design by teaching myself, I assumed sharp meant huge. It does not have to. Resolution is detail, the pixels across and down. File size is the storage those pixels occupy. I can keep the same resolution while reducing file size through compression, removing unnecessary metadata, or choosing a format suited to the image. A logo with flat colors works well as SVG or PNG. A photograph with thousands of subtle colors often works as an optimized JPEG or WebP. The goal is not the smallest file. It is the smallest file that stays clean where I use it. That balance saves downloads and keeps the design looking sharp too.",
+   "seconds": 18.4,
+   "tokens_in": null,
+   "tokens_out": null,
+   "cost_usd": null,
+   "triggered": null,
+   "model_used": null,
+   "tools_used": null,
+   "checks": [
+    {
+     "type": "max_words",
+     "value": 140,
+     "passed": true,
+     "detail": "124 words"
+    },
+    {
+     "type": "max_grade",
+     "value": 9,
+     "passed": true,
+     "detail": "grade 6.8"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "in today's",
+      "let's dive",
+      "in this video",
+      "game-changer",
+      "it's important to note"
+     ],
+     "passed": true,
+     "detail": "none"
+    }
+   ],
+   "no_answer": false
+  },
+  {
+   "case": "explainer-intro",
+   "model": "copilot:default",
+   "mode": "with",
+   "repeat": 1,
+   "output": "When a client asks for a high-resolution image, I used to think they meant a massive file. The two ideas sound connected, but resolution and file size are separate settings. Resolution describes how much detail an image contains, usually in pixels. File size is how much space that information takes on disk, after compression and format choices. A 4000-pixel PNG with gradients can be enormous, while a carefully exported 4000-pixel JPEG or WebP can stay surprisingly small. If I'm preparing work for screens, I choose dimensions and export quality first, then preview the result. The right answer is not “export it small”; it is “keep the detail I need and remove the rest.” That balance protects sharpness without wasting storage.",
+   "seconds": 10.3,
+   "tokens_in": null,
+   "tokens_out": null,
+   "cost_usd": null,
+   "triggered": null,
+   "model_used": null,
+   "tools_used": null,
+   "checks": [
+    {
+     "type": "max_words",
+     "value": 140,
+     "passed": true,
+     "detail": "120 words"
+    },
+    {
+     "type": "max_grade",
+     "value": 9,
+     "passed": false,
+     "detail": "grade 10.0"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "in today's",
+      "let's dive",
+      "in this video",
+      "game-changer",
+      "it's important to note"
+     ],
+     "passed": true,
+     "detail": "none"
+    }
+   ],
+   "no_answer": false
+  },
+  {
+   "case": "explainer-intro",
+   "model": "cmd:agy:default",
+   "mode": "without",
+   "repeat": 0,
+   "output": "If you taught yourself design, you probably assumed that high resolution automatically means a massive file. I believed that for years. Every time I tried shrinking an image for the web, it turned blurry, so I just uploaded huge files instead.\n\nHere's what finally clicked for me: resolution only counts how many pixels are on your canvas, not how efficiently they're stored. Think of a bloated file like describing a blue wall by naming every single brick one by one. Modern formats instead group matching pixels together and trim subtle color details your eyes can't even spot. That's why crisp images can stay tiny, and today I'll show you exactly how to export them without losing a single sharp edge.",
+   "seconds": 24.3,
+   "tokens_in": null,
+   "tokens_out": null,
+   "cost_usd": null,
+   "triggered": null,
+   "model_used": null,
+   "tools_used": null,
+   "checks": [
+    {
+     "type": "max_words",
+     "value": 140,
+     "passed": true,
+     "detail": "120 words"
+    },
+    {
+     "type": "max_grade",
+     "value": 9,
+     "passed": false,
+     "detail": "grade 10.0"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "in today's",
+      "let's dive",
+      "in this video",
+      "game-changer",
+      "it's important to note"
+     ],
+     "passed": true,
+     "detail": "none"
+    }
+   ],
+   "no_answer": false
+  },
+  {
+   "case": "explainer-intro",
+   "model": "cmd:agy:default",
+   "mode": "without",
+   "repeat": 1,
+   "output": "If you taught yourself design, you've probably exported a crisp hero image, checked the file size, and panicked because it's twelve megabytes. So you shrink the dimensions, tank the quality, and settle for something blurry. I used to do that constantly because nobody showed me the difference between pixel count and file weight. Here is the thing: high resolution just means lots of pixels, not a massive file. Most of that bloat comes from hidden metadata, extra color data, or saving web graphics in heavy formats meant for print. Modern compression strips out information your eyes literally cannot see while keeping every sharp edge intact. Let me show you how I cut file sizes by ninety percent without losing detail.",
+   "seconds": 23.1,
+   "tokens_in": null,
+   "tokens_out": null,
+   "cost_usd": null,
+   "triggered": null,
+   "model_used": null,
+   "tools_used": null,
+   "checks": [
+    {
+     "type": "max_words",
+     "value": 140,
+     "passed": true,
+     "detail": "120 words"
+    },
+    {
+     "type": "max_grade",
+     "value": 9,
+     "passed": false,
+     "detail": "grade 10.5"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "in today's",
+      "let's dive",
+      "in this video",
+      "game-changer",
+      "it's important to note"
+     ],
+     "passed": true,
+     "detail": "none"
+    }
+   ],
+   "no_answer": false
+  },
+  {
+   "case": "explainer-intro",
+   "model": "cmd:agy:default",
+   "mode": "with",
+   "repeat": 0,
+   "output": "When I was teaching myself web design, I thought shrinking a heavy image meant cutting its dimensions. A 4000-pixel PNG would export at nine megabytes, so I'd resize it to 1200 pixels and wonder why my hero banners looked soft on a MacBook. That ruined half my early case studies. Pixel count only sets the grid. A 4K canvas holds over eight million pixels. Save a photo at that size as a lossless PNG, and you easily hit ten megabytes because the format keeps every tiny color shift. Export that same 4K canvas as an 80-percent WebP or AVIF, and the encoder discards detail your eyes miss. You keep all eight million pixels under 300 kilobytes.",
+   "seconds": 38.3,
+   "tokens_in": null,
+   "tokens_out": null,
+   "cost_usd": null,
+   "triggered": null,
+   "model_used": null,
+   "tools_used": null,
+   "checks": [
+    {
+     "type": "max_words",
+     "value": 140,
+     "passed": true,
+     "detail": "116 words"
+    },
+    {
+     "type": "max_grade",
+     "value": 9,
+     "passed": true,
+     "detail": "grade 7.7"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "in today's",
+      "let's dive",
+      "in this video",
+      "game-changer",
+      "it's important to note"
+     ],
+     "passed": true,
+     "detail": "none"
+    }
+   ],
+   "no_answer": false
+  },
+  {
+   "case": "explainer-intro",
+   "model": "cmd:agy:default",
+   "mode": "with",
+   "repeat": 1,
+   "output": "When I taught myself design, I put 12-megabyte PNGs on my portfolio because I assumed smaller files meant blurry images. It's an easy mix-up when you learn on your own: resolution and file size are two separate numbers.\n\nResolution is just your pixel dimensions, like 2,400 by 1,600 pixels. File size is how much data it takes to store them. A PNG of a photo saves every tiny color shift, pixel by pixel, so the file gets huge. Export that same 2,400-pixel image as a WebP or an 80-percent JPEG, and the compressor drops detail your eye can't see. You keep the sharpness, and the file shrinks from 12 megabytes to 300 kilobytes.",
+   "seconds": 31.4,
+   "tokens_in": null,
+   "tokens_out": null,
+   "cost_usd": null,
+   "triggered": null,
+   "model_used": null,
+   "tools_used": null,
+   "checks": [
+    {
+     "type": "max_words",
+     "value": 140,
+     "passed": true,
+     "detail": "113 words"
+    },
+    {
+     "type": "max_grade",
+     "value": 9,
+     "passed": true,
+     "detail": "grade 8.5"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "in today's",
+      "let's dive",
+      "in this video",
+      "game-changer",
+      "it's important to note"
+     ],
+     "passed": true,
+     "detail": "none"
+    }
+   ],
+   "no_answer": false
+  },
+  {
+   "case": "rewrite-ai-draft",
+   "model": "copilot:default",
+   "mode": "without",
+   "repeat": 0,
+   "output": "PNG isn’t always the best choice, even though it works in many situations. WebP and AVIF can help you serve sharp images with much smaller file sizes.",
+   "seconds": 6.3,
+   "tokens_in": null,
+   "tokens_out": null,
+   "cost_usd": null,
+   "triggered": null,
+   "model_used": null,
+   "tools_used": null,
+   "checks": [
+    {
+     "type": "include",
+     "value": [
+      "PNG",
+      "WebP",
+      "AVIF"
+     ],
+     "passed": true,
+     "detail": "all present"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "pivotal",
+      "unlock",
+      "leverag",
+      "seamless",
+      "stunning",
+      "landscape",
+      "fast-paced"
+     ],
+     "passed": true,
+     "detail": "none"
+    }
+   ],
+   "no_answer": false
+  },
+  {
+   "case": "rewrite-ai-draft",
+   "model": "copilot:default",
+   "mode": "without",
+   "repeat": 1,
+   "output": "Choosing the right image format matters because it can improve performance. PNG is useful, but it isn't always the best choice. Modern formats like WebP and AVIF can deliver high-quality visuals while significantly reducing file size.",
+   "seconds": 5.9,
+   "tokens_in": null,
+   "tokens_out": null,
+   "cost_usd": null,
+   "triggered": null,
+   "model_used": null,
+   "tools_used": null,
+   "checks": [
+    {
+     "type": "include",
+     "value": [
+      "PNG",
+      "WebP",
+      "AVIF"
+     ],
+     "passed": true,
+     "detail": "all present"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "pivotal",
+      "unlock",
+      "leverag",
+      "seamless",
+      "stunning",
+      "landscape",
+      "fast-paced"
+     ],
+     "passed": true,
+     "detail": "none"
+    }
+   ],
+   "no_answer": false
+  },
+  {
+   "case": "rewrite-ai-draft",
+   "model": "copilot:default",
+   "mode": "with",
+   "repeat": 0,
+   "output": "The image format you choose affects page performance. PNG is versatile, but it isn’t always the best choice. WebP and AVIF can deliver high-quality visuals in smaller files.",
+   "seconds": 7.0,
+   "tokens_in": null,
+   "tokens_out": null,
+   "cost_usd": null,
+   "triggered": null,
+   "model_used": null,
+   "tools_used": null,
+   "checks": [
+    {
+     "type": "include",
+     "value": [
+      "PNG",
+      "WebP",
+      "AVIF"
+     ],
+     "passed": true,
+     "detail": "all present"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "pivotal",
+      "unlock",
+      "leverag",
+      "seamless",
+      "stunning",
+      "landscape",
+      "fast-paced"
+     ],
+     "passed": true,
+     "detail": "none"
+    }
+   ],
+   "no_answer": false
+  },
+  {
+   "case": "rewrite-ai-draft",
+   "model": "copilot:default",
+   "mode": "with",
+   "repeat": 1,
+   "output": "Choosing the right image format can improve performance. PNG is versatile, but it is not always the best choice. WebP and AVIF can show high-quality visuals while producing smaller files.",
+   "seconds": 6.7,
+   "tokens_in": null,
+   "tokens_out": null,
+   "cost_usd": null,
+   "triggered": null,
+   "model_used": null,
+   "tools_used": null,
+   "checks": [
+    {
+     "type": "include",
+     "value": [
+      "PNG",
+      "WebP",
+      "AVIF"
+     ],
+     "passed": true,
+     "detail": "all present"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "pivotal",
+      "unlock",
+      "leverag",
+      "seamless",
+      "stunning",
+      "landscape",
+      "fast-paced"
+     ],
+     "passed": true,
+     "detail": "none"
+    }
+   ],
+   "no_answer": false
+  },
+  {
+   "case": "rewrite-ai-draft",
+   "model": "cmd:agy:default",
+   "mode": "without",
+   "repeat": 0,
+   "output": "Picking the right image format can make a big difference in performance. PNG is versatile, but it isn't always the best option. Using modern formats like WebP and AVIF lets creators deliver great-looking visuals with much smaller file sizes.",
+   "seconds": 8.6,
+   "tokens_in": null,
+   "tokens_out": null,
+   "cost_usd": null,
+   "triggered": null,
+   "model_used": null,
+   "tools_used": null,
+   "checks": [
+    {
+     "type": "include",
+     "value": [
+      "PNG",
+      "WebP",
+      "AVIF"
+     ],
+     "passed": true,
+     "detail": "all present"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "pivotal",
+      "unlock",
+      "leverag",
+      "seamless",
+      "stunning",
+      "landscape",
+      "fast-paced"
+     ],
+     "passed": true,
+     "detail": "none"
+    }
+   ],
+   "no_answer": false
+  },
+  {
+   "case": "rewrite-ai-draft",
+   "model": "cmd:agy:default",
+   "mode": "without",
+   "repeat": 1,
+   "output": "Picking the right image format can make a real difference for performance. PNG is versatile, though it isn't always the best option. With newer formats like WebP and AVIF, creators can easily deliver great-looking visuals while cutting file sizes way down.",
+   "seconds": 9.3,
+   "tokens_in": null,
+   "tokens_out": null,
+   "cost_usd": null,
+   "triggered": null,
+   "model_used": null,
+   "tools_used": null,
+   "checks": [
+    {
+     "type": "include",
+     "value": [
+      "PNG",
+      "WebP",
+      "AVIF"
+     ],
+     "passed": true,
+     "detail": "all present"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "pivotal",
+      "unlock",
+      "leverag",
+      "seamless",
+      "stunning",
+      "landscape",
+      "fast-paced"
+     ],
+     "passed": true,
+     "detail": "none"
+    }
+   ],
+   "no_answer": false
+  },
+  {
+   "case": "rewrite-ai-draft",
+   "model": "cmd:agy:default",
+   "mode": "with",
+   "repeat": 0,
+   "output": "Choosing the right image format can bring big performance gains. PNG is versatile, though it isn't always the best choice, and newer formats like WebP and AVIF let you deliver great-looking visuals in much smaller files.",
+   "seconds": 22.2,
+   "tokens_in": null,
+   "tokens_out": null,
+   "cost_usd": null,
+   "triggered": null,
+   "model_used": null,
+   "tools_used": null,
+   "checks": [
+    {
+     "type": "include",
+     "value": [
+      "PNG",
+      "WebP",
+      "AVIF"
+     ],
+     "passed": true,
+     "detail": "all present"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "pivotal",
+      "unlock",
+      "leverag",
+      "seamless",
+      "stunning",
+      "landscape",
+      "fast-paced"
+     ],
+     "passed": true,
+     "detail": "none"
+    }
+   ],
+   "no_answer": false
+  },
+  {
+   "case": "rewrite-ai-draft",
+   "model": "cmd:agy:default",
+   "mode": "with",
+   "repeat": 1,
+   "output": "Picking the right image format can noticeably improve performance. PNG is versatile, though it isn't always the best choice. Newer formats like WebP and AVIF let creators deliver sharp visuals in much smaller files.",
+   "seconds": 15.0,
+   "tokens_in": null,
+   "tokens_out": null,
+   "cost_usd": null,
+   "triggered": null,
+   "model_used": null,
+   "tools_used": null,
+   "checks": [
+    {
+     "type": "include",
+     "value": [
+      "PNG",
+      "WebP",
+      "AVIF"
+     ],
+     "passed": true,
+     "detail": "all present"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "pivotal",
+      "unlock",
+      "leverag",
+      "seamless",
+      "stunning",
+      "landscape",
+      "fast-paced"
+     ],
+     "passed": true,
+     "detail": "none"
+    }
+   ],
+   "no_answer": false
+  }
+ ],
+ "judge": "codex:default",
+ "judgments": [
+  {
+   "case": "explainer-intro",
+   "model": "cmd:agy:default",
+   "repeat": 0,
+   "arm": "with",
+   "with_was": "A",
+   "reason": "B has a conversational rhythm and explains the core distinction clearly, while A invents personal experiences, device details and export figures, including an unreliable promise that an eight-million-pixel image will compress below 300 kilobytes.",
+   "winner": "without"
+  },
+  {
+   "case": "explainer-intro",
+   "model": "cmd:agy:default",
+   "repeat": 1,
+   "arm": "with",
+   "with_was": "B",
+   "reason": "Both invent specifics, but B sounds more natural and explains compression more accurately, while A relies on stock phrases, misleading claims about metadata and an unsupported promise of perfect sharpness.",
+   "winner": "with"
+  },
+  {
+   "case": "explainer-intro",
+   "model": "copilot:default",
+   "repeat": 0,
+   "arm": "with",
+   "with_was": "B",
+   "reason": "B has a more natural spoken rhythm and a clearer personal standard for judging quality, while A invents a 4000-pixel example and a history of trouble sharing work.",
+   "winner": "with"
+  },
+  {
+   "case": "explainer-intro",
+   "model": "copilot:default",
+   "repeat": 1,
+   "arm": "with",
+   "with_was": "B",
+   "reason": "A gives practical details about compression and checking artwork at viewing size, while B invents a client scenario and a 4000-pixel example and inaccurately calls file size a separate setting.",
+   "winner": "without"
+  },
+  {
+   "case": "rewrite-ai-draft",
+   "model": "cmd:agy:default",
+   "repeat": 0,
+   "arm": "with",
+   "with_was": "A",
+   "reason": "A preserves the facts while using more direct language, a conversational second person and more varied sentence rhythm than B.",
+   "winner": "with"
+  },
+  {
+   "case": "rewrite-ai-draft",
+   "model": "cmd:agy:default",
+   "repeat": 1,
+   "arm": "with",
+   "with_was": "B",
+   "reason": "A preserves the ease of delivery and the broader claim about visual quality, while sounding more conversational without inventing details.",
+   "winner": "without"
+  },
+  {
+   "case": "rewrite-ai-draft",
+   "model": "copilot:default",
+   "repeat": 0,
+   "arm": "with",
+   "with_was": "A",
+   "reason": "A preserves the explicit link between image format and page performance that B omits, while keeping the language direct and free of hype.",
+   "winner": "with"
+  },
+  {
+   "case": "rewrite-ai-draft",
+   "model": "copilot:default",
+   "repeat": 1,
+   "arm": "with",
+   "with_was": "A",
+   "reason": "B sounds slightly more conversational and preserves both the modernity of WebP and AVIF and the scale of the file-size reduction, which A omits.",
+   "winner": "without"
+  },
+  {
+   "case": "short-caption",
+   "model": "cmd:agy:default",
+   "repeat": 0,
+   "arm": "with",
+   "with_was": "A",
+   "reason": "A’s clipped first-person delivery feels more natural and sticks closer to the task, while B invents the boat lighting up the water and ends with a generic engagement question.",
+   "winner": "with"
+  },
+  {
+   "case": "short-caption",
+   "model": "cmd:agy:default",
+   "repeat": 1,
+   "arm": "with",
+   "with_was": "B",
+   "reason": "A adds an unsupported claim about grabbing the stash and ends with a generic engagement question, but B invents far more details, including the yard, the statue’s base, the engine sound and the boat’s approach, so A wins on accuracy.",
+   "winner": "without"
+  },
+  {
+   "case": "short-caption",
+   "model": "copilot:default",
+   "repeat": 0,
+   "arm": "with",
+   "with_was": "B",
+   "reason": "Both invent details, but A stays closer to the task, while B adds a bag, gunfire, an escape boat and a contrived closing question.",
+   "winner": "without"
+  },
+  {
+   "case": "short-caption",
+   "model": "copilot:default",
+   "repeat": 1,
+   "arm": "with",
+   "with_was": "A",
+   "reason": "Both invent details, but B includes the security boat chase, while A replaces it with an unsupported scene of a boat pulling away.",
+   "winner": "without"
+  }
+ ]
+}

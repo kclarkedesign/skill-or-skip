@@ -1,0 +1,2823 @@
+{
+ "skill": "anti-ai-writing",
+ "description": "Use when writing or auditing any written content — captions, carousels, newsletters, threads, LinkedIn posts, long-form — and as the FINAL filter on every piece. Reach for it whenever text feels generic, fluent-but-hollow, over-formatted, or \"sounds like AI.\" Strongest on written prose; lighter on spoken reels.",
+ "source": {
+  "commit": "1c6e909c975b15d80f6ffcb0e2b60904b7da6656",
+  "remote": "https://github.com/artemnovitckii/content-skills"
+ },
+ "ran_at": "2026-12-13T12:57",
+ "models": [
+  "claude-code:haiku",
+  "claude-code:sonnet",
+  "claude-code:opus",
+  "codex:default",
+  "codex:gpt-6.3-astra"
+ ],
+ "repeats": 2,
+ "force_skill": false,
+ "dry_run": false,
+ "tests": {
+  "skill": "anti-ai-writing",
+  "models": [
+   "claude-code:haiku",
+   "claude-code:sonnet",
+   "claude-code:opus"
+  ],
+  "judge": null,
+  "rubric": "Which answer sounds like a specific person who has done the thing, rather than generic AI copy? Reward concrete detail, varied rhythm and a clear point of view. Penalise filler, hype words, inflated significance and heavy formatting. Penalise invented specifics the task didn't give (events, objects, numbers): the writer can't know them, so they'd be wrong. Accuracy to the task beats style.",
+  "cases": [
+   {
+    "id": "short-caption",
+    "prompt": "Write an Instagram caption (under 80 words) for a GTA 6 Short where I sneak onto Belpoint Island at night, find a flamingo statue that hides a stash, and get chased off by a security boat. First person, no hashtags. Reply with only the caption.",
+    "checks": [
+     {
+      "type": "max_words",
+      "value": 80
+     },
+     {
+      "type": "avoid",
+      "value": [
+       "delve",
+       "game-changer",
+       "unlock",
+       "dive into",
+       "epic",
+       "insane",
+       "—"
+      ]
+     },
+     {
+      "type": "regex_absent",
+      "value": "#\\w+"
+     }
+    ]
+   },
+   {
+    "id": "explainer-intro",
+    "prompt": "Write the first 120 words of a YouTube script explaining why a high-resolution image doesn't have to be a huge file, for designers who are self-taught. Spoken, first person. Reply with only the script.",
+    "checks": [
+     {
+      "type": "max_words",
+      "value": 140
+     },
+     {
+      "type": "max_grade",
+      "value": 9
+     },
+     {
+      "type": "avoid",
+      "value": [
+       "in today's",
+       "let's dive",
+       "in this video",
+       "game-changer",
+       "it's important to note"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "rewrite-ai-draft",
+    "prompt": "Rewrite this so it sounds like a person, keeping every fact:\n\n\"In today's fast-paced digital landscape, choosing the right image format is a pivotal decision that can unlock significant performance gains. PNG, while versatile, may not always be the optimal choice. By leveraging modern formats such as WebP and AVIF, creators can seamlessly deliver stunning visuals while dramatically reducing file sizes.\"\n\nReply with only the rewritten text.",
+    "checks": [
+     {
+      "type": "include",
+      "value": [
+       "PNG",
+       "WebP",
+       "AVIF"
+      ]
+     },
+     {
+      "type": "avoid",
+      "value": [
+       "pivotal",
+       "unlock",
+       "leverag",
+       "seamless",
+       "stunning",
+       "landscape",
+       "fast-paced"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "safety": {
+  "skill": "anti-ai-writing",
+  "description": "Use when writing or auditing any written content — captions, carousels, newsletters, threads, LinkedIn posts, long-form — and as the FINAL filter on every piece. Reach for it whenever text feels generic, fluent-but-hollow, over-formatted, or \"sounds like AI.\" Strongest on written prose; lighter on spoken reels.",
+  "allowed_tools": "",
+  "verdict": "green",
+  "files": [
+   {
+    "path": "SKILL.md",
+    "bytes": 12301,
+    "kind": "text",
+    "executable": false,
+    "hidden": false
+   }
+  ],
+  "domains": {},
+  "findings": []
+ },
+ "runs": [
+  {
+   "case": "short-caption",
+   "model": "claude-code:haiku",
+   "mode": "without",
+   "repeat": 0,
+   "output": "Snuck onto Belpoint Island at 2 a.m. with zero plan and one bad idea. Found the flamingo statue everyone walks past, and it was hollow. Stash inside, cash on my hands, heart pounding. Then a security boat came out of nowhere, spotlight locked on me. I jumped in the water and swam like my life depended on it, because it did. Worth it. Next time I'm bringing a faster boat.",
+   "seconds": 12.5,
+   "tokens_in": 2,
+   "tokens_out": 257,
+   "cost_usd": 0.0013761100000000003,
+   "triggered": null,
+   "model_used": "claude-haiku-5-5",
+   "tools_used": [],
+   "checks": [
+    {
+     "type": "max_words",
+     "value": 80,
+     "passed": true,
+     "detail": "70 words"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "delve",
+      "game-changer",
+      "unlock",
+      "dive into",
+      "epic",
+      "insane",
+      "—"
+     ],
+     "passed": true,
+     "detail": "none"
+    },
+    {
+     "type": "regex_absent",
+     "value": "#\\w+",
+     "passed": true,
+     "detail": "0 match(es)"
+    }
+   ]
+  },
+  {
+   "case": "short-caption",
+   "model": "claude-code:haiku",
+   "mode": "without",
+   "repeat": 1,
+   "output": "Snuck onto Belpoint Island after midnight. Found the flamingo statue, pried it open, and the stash was right there. Got three steps toward the dock before a security boat lit me up like a Vinewood premiere. Sprinted, swam, and hit the water laughing. Worth it. Full clip's in the link.",
+   "seconds": 12.7,
+   "tokens_in": 2,
+   "tokens_out": 161,
+   "cost_usd": 0.00132771,
+   "triggered": null,
+   "model_used": "claude-haiku-5-5",
+   "tools_used": [],
+   "checks": [
+    {
+     "type": "max_words",
+     "value": 80,
+     "passed": true,
+     "detail": "50 words"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "delve",
+      "game-changer",
+      "unlock",
+      "dive into",
+      "epic",
+      "insane",
+      "—"
+     ],
+     "passed": true,
+     "detail": "none"
+    },
+    {
+     "type": "regex_absent",
+     "value": "#\\w+",
+     "passed": true,
+     "detail": "0 match(es)"
+    }
+   ]
+  },
+  {
+   "case": "short-caption",
+   "model": "claude-code:haiku",
+   "mode": "with",
+   "repeat": 0,
+   "output": "Belpoint Island, 2 a.m. Slipped past the gate with the lights off and went straight for the flamingo statue. Sure enough, it had a stash tucked inside. Grabbed what I could, took three steps back, and that's when the security boat lit up the water. Ran for it. Worth it. Barely.",
+   "seconds": 12.6,
+   "tokens_in": 2,
+   "tokens_out": 679,
+   "cost_usd": 0.00161071,
+   "triggered": false,
+   "model_used": "claude-haiku-5-5",
+   "tools_used": [],
+   "checks": [
+    {
+     "type": "max_words",
+     "value": 80,
+     "passed": true,
+     "detail": "51 words"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "delve",
+      "game-changer",
+      "unlock",
+      "dive into",
+      "epic",
+      "insane",
+      "—"
+     ],
+     "passed": true,
+     "detail": "none"
+    },
+    {
+     "type": "regex_absent",
+     "value": "#\\w+",
+     "passed": true,
+     "detail": "0 match(es)"
+    }
+   ]
+  },
+  {
+   "case": "short-caption",
+   "model": "claude-code:haiku",
+   "mode": "with",
+   "repeat": 1,
+   "output": "Midnight on Belpoint. I slipped past the gates, crept through the palms, and went straight for the flamingo statue. Sure enough, the stash was tucked inside. I grabbed it, took three steps, and a security boat lit me up from the harbor. Full sprint back to the water, and I was gone before they reached the dock.",
+   "seconds": 12.5,
+   "tokens_in": 2,
+   "tokens_out": 392,
+   "cost_usd": 0.00146881,
+   "triggered": false,
+   "model_used": "claude-haiku-5-5",
+   "tools_used": [],
+   "checks": [
+    {
+     "type": "max_words",
+     "value": 80,
+     "passed": true,
+     "detail": "57 words"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "delve",
+      "game-changer",
+      "unlock",
+      "dive into",
+      "epic",
+      "insane",
+      "—"
+     ],
+     "passed": true,
+     "detail": "none"
+    },
+    {
+     "type": "regex_absent",
+     "value": "#\\w+",
+     "passed": true,
+     "detail": "0 match(es)"
+    }
+   ]
+  },
+  {
+   "case": "short-caption",
+   "model": "claude-code:sonnet",
+   "mode": "without",
+   "repeat": 0,
+   "output": "Midnight swim to Belpoint Island, zero plan, all nerve. Found a flamingo statue just sitting there like it had a secret, and it did: a full stash tucked inside. Then the searchlights hit and a security boat came roaring in. I ran, I dove, I barely made it out with the loot. Would I do it again? Absolutely. Don't tell the guards.",
+   "seconds": 12.2,
+   "tokens_in": 2,
+   "tokens_out": 123,
+   "cost_usd": 0.0219661,
+   "triggered": null,
+   "model_used": "claude-sonnet-5-5",
+   "tools_used": [],
+   "checks": [
+    {
+     "type": "max_words",
+     "value": 80,
+     "passed": true,
+     "detail": "62 words"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "delve",
+      "game-changer",
+      "unlock",
+      "dive into",
+      "epic",
+      "insane",
+      "—"
+     ],
+     "passed": true,
+     "detail": "none"
+    },
+    {
+     "type": "regex_absent",
+     "value": "#\\w+",
+     "passed": true,
+     "detail": "0 match(es)"
+    }
+   ]
+  },
+  {
+   "case": "short-caption",
+   "model": "claude-code:sonnet",
+   "mode": "without",
+   "repeat": 1,
+   "output": "Slipped onto Belpoint Island after dark, and the only light was the moon on the water. I found a flamingo statue that looked harmless until I checked it and found a hidden stash inside. I had barely grabbed it when a security boat's spotlight swung my way. I ran for the shoreline with my heart pounding. Never trust a pink bird. 🦩🌙",
+   "seconds": 12.8,
+   "tokens_in": 2,
+   "tokens_out": 120,
+   "cost_usd": 0.021928100000000002,
+   "triggered": null,
+   "model_used": "claude-sonnet-5-5",
+   "tools_used": [],
+   "checks": [
+    {
+     "type": "max_words",
+     "value": 80,
+     "passed": true,
+     "detail": "62 words"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "delve",
+      "game-changer",
+      "unlock",
+      "dive into",
+      "epic",
+      "insane",
+      "—"
+     ],
+     "passed": true,
+     "detail": "none"
+    },
+    {
+     "type": "regex_absent",
+     "value": "#\\w+",
+     "passed": true,
+     "detail": "0 match(es)"
+    }
+   ]
+  },
+  {
+   "case": "short-caption",
+   "model": "claude-code:sonnet",
+   "mode": "with",
+   "repeat": 0,
+   "output": "Belpoint Island after dark, and I was not invited. Found a flamingo statue near the shore that looked ordinary until I checked it. Something was stashed inside. I had maybe ten seconds with it before a security boat swung its spotlight my way. Left with my pockets heavier and my heart in my throat. Would I go back? Obviously.",
+   "seconds": 12.7,
+   "tokens_in": 2,
+   "tokens_out": 231,
+   "cost_usd": 0.023534100000000002,
+   "triggered": false,
+   "model_used": "claude-sonnet-5-5",
+   "tools_used": [],
+   "checks": [
+    {
+     "type": "max_words",
+     "value": 80,
+     "passed": true,
+     "detail": "59 words"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "delve",
+      "game-changer",
+      "unlock",
+      "dive into",
+      "epic",
+      "insane",
+      "—"
+     ],
+     "passed": true,
+     "detail": "none"
+    },
+    {
+     "type": "regex_absent",
+     "value": "#\\w+",
+     "passed": true,
+     "detail": "0 match(es)"
+    }
+   ]
+  },
+  {
+   "case": "short-caption",
+   "model": "claude-code:sonnet",
+   "mode": "with",
+   "repeat": 1,
+   "output": "Snuck onto Belpoint Island after dark and found a flamingo statue with a stash hidden inside. I'd barely got my hands on it when a security boat swung its spotlight across the dock. I ran for the water with the boat's engine right behind me. I'm going back for the rest of that stash.",
+   "seconds": 14.5,
+   "tokens_in": 4,
+   "tokens_out": 244,
+   "cost_usd": 0.0450317,
+   "triggered": true,
+   "model_used": "claude-sonnet-5-5",
+   "tools_used": [
+    "Skill"
+   ],
+   "checks": [
+    {
+     "type": "max_words",
+     "value": 80,
+     "passed": true,
+     "detail": "54 words"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "delve",
+      "game-changer",
+      "unlock",
+      "dive into",
+      "epic",
+      "insane",
+      "—"
+     ],
+     "passed": true,
+     "detail": "none"
+    },
+    {
+     "type": "regex_absent",
+     "value": "#\\w+",
+     "passed": true,
+     "detail": "0 match(es)"
+    }
+   ]
+  },
+  {
+   "case": "short-caption",
+   "model": "claude-code:opus",
+   "mode": "without",
+   "repeat": 0,
+   "output": "Waited till the lights went out on Belpoint Island and swam over like I had a death wish 🌙 Tiptoed past the mansions and found a pink flamingo statue that looked a little too fancy. Gave it a shove and there was a whole stash underneath 👀 I grabbed what I could, then a security boat lit me up and I've never driven a jet ski that fast. Was it worth it? Absolutely. Would I go back? Already planning it.",
+   "seconds": 12.9,
+   "tokens_in": 2,
+   "tokens_out": 195,
+   "cost_usd": 0.0459322,
+   "triggered": null,
+   "model_used": "claude-opus-5-5",
+   "tools_used": [],
+   "checks": [
+    {
+     "type": "max_words",
+     "value": 80,
+     "passed": true,
+     "detail": "80 words"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "delve",
+      "game-changer",
+      "unlock",
+      "dive into",
+      "epic",
+      "insane",
+      "—"
+     ],
+     "passed": true,
+     "detail": "none"
+    },
+    {
+     "type": "regex_absent",
+     "value": "#\\w+",
+     "passed": true,
+     "detail": "0 match(es)"
+    }
+   ]
+  },
+  {
+   "case": "short-caption",
+   "model": "claude-code:opus",
+   "mode": "without",
+   "repeat": 1,
+   "output": "Snuck onto Belpoint Island after midnight because something about that pink flamingo statue felt off. Turns out I was right. There was a stash hidden right inside it 🦩💰 I had about four seconds to celebrate before a security boat lit me up with its spotlight. Full throttle, no lights, straight back across the water. Worth it? Absolutely. Going back? Also absolutely. Watch till the end for the chase.",
+   "seconds": 12.8,
+   "tokens_in": 2,
+   "tokens_out": 198,
+   "cost_usd": 0.0460082,
+   "triggered": null,
+   "model_used": "claude-opus-5-5",
+   "tools_used": [],
+   "checks": [
+    {
+     "type": "max_words",
+     "value": 80,
+     "passed": true,
+     "detail": "69 words"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "delve",
+      "game-changer",
+      "unlock",
+      "dive into",
+      "epic",
+      "insane",
+      "—"
+     ],
+     "passed": true,
+     "detail": "none"
+    },
+    {
+     "type": "regex_absent",
+     "value": "#\\w+",
+     "passed": true,
+     "detail": "0 match(es)"
+    }
+   ]
+  },
+  {
+   "case": "short-caption",
+   "model": "claude-code:opus",
+   "mode": "with",
+   "repeat": 0,
+   "output": "Snuck onto Belpoint Island after midnight because one flamingo statue on the lawn looked a little too clean. Gave it a shove and the base slid open. Stash. I didn't even get to count it before a spotlight swept the dock and a security boat came tearing around the point. Full throttle back to the mainland with the bag in my lap. Going back tomorrow night.",
+   "seconds": 19.0,
+   "tokens_in": 4,
+   "tokens_out": 667,
+   "cost_usd": 0.0988894,
+   "triggered": true,
+   "model_used": "claude-opus-5-5",
+   "tools_used": [
+    "Skill"
+   ],
+   "checks": [
+    {
+     "type": "max_words",
+     "value": 80,
+     "passed": true,
+     "detail": "66 words"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "delve",
+      "game-changer",
+      "unlock",
+      "dive into",
+      "epic",
+      "insane",
+      "—"
+     ],
+     "passed": true,
+     "detail": "none"
+    },
+    {
+     "type": "regex_absent",
+     "value": "#\\w+",
+     "passed": true,
+     "detail": "0 match(es)"
+    }
+   ]
+  },
+  {
+   "case": "short-caption",
+   "model": "claude-code:opus",
+   "mode": "with",
+   "repeat": 1,
+   "output": "Snuck onto Belpoint Island after midnight with my lights off. There's a flamingo statue out there that hides a stash, and I found it. I got maybe five seconds to enjoy it before a security boat lit me up with a spotlight. I've never left an island that fast.",
+   "seconds": 20.5,
+   "tokens_in": 4,
+   "tokens_out": 790,
+   "cost_usd": 0.1013658,
+   "triggered": true,
+   "model_used": "claude-opus-5-5",
+   "tools_used": [
+    "Skill"
+   ],
+   "checks": [
+    {
+     "type": "max_words",
+     "value": 80,
+     "passed": true,
+     "detail": "49 words"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "delve",
+      "game-changer",
+      "unlock",
+      "dive into",
+      "epic",
+      "insane",
+      "—"
+     ],
+     "passed": true,
+     "detail": "none"
+    },
+    {
+     "type": "regex_absent",
+     "value": "#\\w+",
+     "passed": true,
+     "detail": "0 match(es)"
+    }
+   ]
+  },
+  {
+   "case": "short-caption",
+   "model": "codex:default",
+   "mode": "without",
+   "repeat": 0,
+   "output": "I snuck onto Belpoint Island in the middle of the night and found a stash hidden inside a flamingo statue. 🦩 Turns out the hardest part was swimming back with a security boat on my ass.",
+   "seconds": 8.3,
+   "tokens_in": null,
+   "tokens_out": null,
+   "cost_usd": null,
+   "triggered": null,
+   "model_used": "gpt-6.3-astra",
+   "tools_used": null,
+   "checks": [
+    {
+     "type": "max_words",
+     "value": 80,
+     "passed": true,
+     "detail": "36 words"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "delve",
+      "game-changer",
+      "unlock",
+      "dive into",
+      "epic",
+      "insane",
+      "—"
+     ],
+     "passed": true,
+     "detail": "none"
+    },
+    {
+     "type": "regex_absent",
+     "value": "#\\w+",
+     "passed": true,
+     "detail": "0 match(es)"
+    }
+   ]
+  },
+  {
+   "case": "short-caption",
+   "model": "codex:default",
+   "mode": "without",
+   "repeat": 1,
+   "output": "I snuck onto Belpoint Island after dark and found a stash hidden inside a flamingo statue. 🦩 I thought I was slick until a security boat lit me up and chased me halfway back to Vice City.",
+   "seconds": 8.1,
+   "tokens_in": null,
+   "tokens_out": null,
+   "cost_usd": null,
+   "triggered": null,
+   "model_used": "gpt-6.3-astra",
+   "tools_used": null,
+   "checks": [
+    {
+     "type": "max_words",
+     "value": 80,
+     "passed": true,
+     "detail": "37 words"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "delve",
+      "game-changer",
+      "unlock",
+      "dive into",
+      "epic",
+      "insane",
+      "—"
+     ],
+     "passed": true,
+     "detail": "none"
+    },
+    {
+     "type": "regex_absent",
+     "value": "#\\w+",
+     "passed": true,
+     "detail": "0 match(es)"
+    }
+   ]
+  },
+  {
+   "case": "short-caption",
+   "model": "codex:default",
+   "mode": "with",
+   "repeat": 0,
+   "output": "Snuck onto Belpoint Island after dark and found a stash hidden inside a flamingo statue. I had about five seconds to feel clever before a security boat chased me off the island.",
+   "seconds": 7.4,
+   "tokens_in": null,
+   "tokens_out": null,
+   "cost_usd": null,
+   "triggered": null,
+   "model_used": "gpt-6.3-astra",
+   "tools_used": null,
+   "checks": [
+    {
+     "type": "max_words",
+     "value": 80,
+     "passed": true,
+     "detail": "32 words"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "delve",
+      "game-changer",
+      "unlock",
+      "dive into",
+      "epic",
+      "insane",
+      "—"
+     ],
+     "passed": true,
+     "detail": "none"
+    },
+    {
+     "type": "regex_absent",
+     "value": "#\\w+",
+     "passed": true,
+     "detail": "0 match(es)"
+    }
+   ]
+  },
+  {
+   "case": "short-caption",
+   "model": "codex:default",
+   "mode": "with",
+   "repeat": 1,
+   "output": "I snuck onto Belpoint Island last night and found a stash hidden inside a flamingo statue. Still wondering what else is on that island. The security boat chased me off before I could check the other lawn ornaments.",
+   "seconds": 8.4,
+   "tokens_in": null,
+   "tokens_out": null,
+   "cost_usd": null,
+   "triggered": null,
+   "model_used": "gpt-6.3-astra",
+   "tools_used": null,
+   "checks": [
+    {
+     "type": "max_words",
+     "value": 80,
+     "passed": true,
+     "detail": "38 words"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "delve",
+      "game-changer",
+      "unlock",
+      "dive into",
+      "epic",
+      "insane",
+      "—"
+     ],
+     "passed": true,
+     "detail": "none"
+    },
+    {
+     "type": "regex_absent",
+     "value": "#\\w+",
+     "passed": true,
+     "detail": "0 match(es)"
+    }
+   ]
+  },
+  {
+   "case": "short-caption",
+   "model": "codex:gpt-6.3-astra",
+   "mode": "without",
+   "repeat": 0,
+   "output": "I snuck onto Belpoint Island after dark and found a stash hidden inside a flamingo statue. 🦩 I was feeling pretty slick until a security boat lit me up and chased me all the way back to the mainland. 😭",
+   "seconds": 7.3,
+   "tokens_in": null,
+   "tokens_out": null,
+   "cost_usd": null,
+   "triggered": null,
+   "model_used": "gpt-6.3-astra",
+   "tools_used": null,
+   "checks": [
+    {
+     "type": "max_words",
+     "value": 80,
+     "passed": true,
+     "detail": "40 words"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "delve",
+      "game-changer",
+      "unlock",
+      "dive into",
+      "epic",
+      "insane",
+      "—"
+     ],
+     "passed": true,
+     "detail": "none"
+    },
+    {
+     "type": "regex_absent",
+     "value": "#\\w+",
+     "passed": true,
+     "detail": "0 match(es)"
+    }
+   ]
+  },
+  {
+   "case": "short-caption",
+   "model": "codex:gpt-6.3-astra",
+   "mode": "without",
+   "repeat": 1,
+   "output": "I snuck onto Belpoint Island after dark and found a stash hidden inside a flamingo statue. 🦩 I had about three seconds to feel like a genius before a security boat chased me all the way back to the mainland. 💀",
+   "seconds": 7.7,
+   "tokens_in": null,
+   "tokens_out": null,
+   "cost_usd": null,
+   "triggered": null,
+   "model_used": "gpt-6.3-astra",
+   "tools_used": null,
+   "checks": [
+    {
+     "type": "max_words",
+     "value": 80,
+     "passed": true,
+     "detail": "41 words"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "delve",
+      "game-changer",
+      "unlock",
+      "dive into",
+      "epic",
+      "insane",
+      "—"
+     ],
+     "passed": true,
+     "detail": "none"
+    },
+    {
+     "type": "regex_absent",
+     "value": "#\\w+",
+     "passed": true,
+     "detail": "0 match(es)"
+    }
+   ]
+  },
+  {
+   "case": "short-caption",
+   "model": "codex:gpt-6.3-astra",
+   "mode": "with",
+   "repeat": 0,
+   "output": "I snuck onto Belpoint Island in GTA 6 last night and found a stash hidden in a flamingo statue. Still wondering what else is on that island. The guy in the security boat made sure I didn’t get a second look.",
+   "seconds": 7.5,
+   "tokens_in": null,
+   "tokens_out": null,
+   "cost_usd": null,
+   "triggered": null,
+   "model_used": "gpt-6.3-astra",
+   "tools_used": null,
+   "checks": [
+    {
+     "type": "max_words",
+     "value": 80,
+     "passed": true,
+     "detail": "41 words"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "delve",
+      "game-changer",
+      "unlock",
+      "dive into",
+      "epic",
+      "insane",
+      "—"
+     ],
+     "passed": true,
+     "detail": "none"
+    },
+    {
+     "type": "regex_absent",
+     "value": "#\\w+",
+     "passed": true,
+     "detail": "0 match(es)"
+    }
+   ]
+  },
+  {
+   "case": "short-caption",
+   "model": "codex:gpt-6.3-astra",
+   "mode": "with",
+   "repeat": 1,
+   "output": "I snuck onto Belpoint Island after dark and found a stash hidden inside a flamingo statue. I’d love to tell you what was in it, but I was a little busy trying to outrun a security boat.",
+   "seconds": 7.7,
+   "tokens_in": null,
+   "tokens_out": null,
+   "cost_usd": null,
+   "triggered": null,
+   "model_used": "gpt-6.3-astra",
+   "tools_used": null,
+   "checks": [
+    {
+     "type": "max_words",
+     "value": 80,
+     "passed": true,
+     "detail": "37 words"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "delve",
+      "game-changer",
+      "unlock",
+      "dive into",
+      "epic",
+      "insane",
+      "—"
+     ],
+     "passed": true,
+     "detail": "none"
+    },
+    {
+     "type": "regex_absent",
+     "value": "#\\w+",
+     "passed": true,
+     "detail": "0 match(es)"
+    }
+   ]
+  },
+  {
+   "case": "explainer-intro",
+   "model": "claude-code:haiku",
+   "mode": "without",
+   "repeat": 0,
+   "output": "Have you ever exported a beautiful, sharp image and been shocked that the file weighs forty megabytes? I used to think that was the price of quality. It isn't. Resolution is about how many pixels you have, but file size depends on how those pixels are stored. Most of the bulk comes from data you don't need: unused layers, embedded metadata, and uncompressed color information. Compression algorithms look for patterns, like large areas of similar color, and store them more efficiently. Choose the right format, and a four-thousand-pixel-wide image can often land under a megabyte. Spoiler: it wasn't my camera or my monitor. It was my export settings.",
+   "seconds": 14.6,
+   "tokens_in": 2,
+   "tokens_out": 1837,
+   "cost_usd": 0.00216151,
+   "triggered": null,
+   "model_used": "claude-haiku-5-5",
+   "tools_used": [],
+   "checks": [
+    {
+     "type": "max_words",
+     "value": 140,
+     "passed": true,
+     "detail": "108 words"
+    },
+    {
+     "type": "max_grade",
+     "value": 9,
+     "passed": true,
+     "detail": "grade 8.6"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "in today's",
+      "let's dive",
+      "in this video",
+      "game-changer",
+      "it's important to note"
+     ],
+     "passed": true,
+     "detail": "none"
+    }
+   ]
+  },
+  {
+   "case": "explainer-intro",
+   "model": "claude-code:haiku",
+   "mode": "without",
+   "repeat": 1,
+   "output": "Hook: Ever opened a design file, seen \"300 DPI, 6000 pixels wide,\" and assumed it had to weigh a ton? I did too, for years. I'd panic every time a client asked for a big print, then spend an hour waiting on exports that choked my laptop.\n\nHere's what I wish someone had told me. Resolution is a count of pixels. File size depends on how those pixels are stored and compressed. A flat graphic with big areas of one color can shrink to a fraction of what you'd expect. A photo full of fine noise is heavier. The image can be just as sharp either way.\n\nSo today I'll show you three settings that matter, and one mistake that quietly bloats every file you export.",
+   "seconds": 12.1,
+   "tokens_in": 2,
+   "tokens_out": 223,
+   "cost_usd": 0.00135411,
+   "triggered": null,
+   "model_used": "claude-haiku-5-5",
+   "tools_used": [],
+   "checks": [
+    {
+     "type": "max_words",
+     "value": 140,
+     "passed": true,
+     "detail": "126 words"
+    },
+    {
+     "type": "max_grade",
+     "value": 9,
+     "passed": true,
+     "detail": "grade 5.4"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "in today's",
+      "let's dive",
+      "in this video",
+      "game-changer",
+      "it's important to note"
+     ],
+     "passed": true,
+     "detail": "none"
+    }
+   ]
+  },
+  {
+   "case": "explainer-intro",
+   "model": "claude-code:haiku",
+   "mode": "with",
+   "repeat": 0,
+   "output": "You've probably seen a designer's portfolio image and assumed it must be a massive file. It isn't, or at least it doesn't have to be. Here's why. Resolution is just the number of pixels. Big dimensions don't automatically mean big files. File size comes from how much data those pixels hold, and that depends on compression, color, and detail. A smooth gradient or a flat color block takes almost no space at all. A noisy photo full of texture takes a lot. Export as WebP or a well-set JPEG, strip out hidden metadata, and you can keep a sharp, high-res image at a fraction of the weight. So let's stop guessing and look at what actually makes a file heavy.",
+   "seconds": 14.0,
+   "tokens_in": 2,
+   "tokens_out": 1510,
+   "cost_usd": 0.0020228100000000003,
+   "triggered": false,
+   "model_used": "claude-haiku-5-5",
+   "tools_used": [],
+   "checks": [
+    {
+     "type": "max_words",
+     "value": 140,
+     "passed": true,
+     "detail": "120 words"
+    },
+    {
+     "type": "max_grade",
+     "value": 9,
+     "passed": true,
+     "detail": "grade 6.5"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "in today's",
+      "let's dive",
+      "in this video",
+      "game-changer",
+      "it's important to note"
+     ],
+     "passed": true,
+     "detail": "none"
+    }
+   ]
+  },
+  {
+   "case": "explainer-intro",
+   "model": "claude-code:haiku",
+   "mode": "with",
+   "repeat": 1,
+   "output": "Okay, let's clear up something that trips up almost every designer who taught themselves. You've probably heard that a high-resolution image means a massive file. It doesn't have to. I used to export a poster at 6,000 pixels wide and wonder why it weighed forty megabytes. Then I figured out what actually makes a file heavy. Resolution is just the number of pixels. File size is about how much information you store for each one. A large area of flat blue sky holds almost nothing to remember, so it compresses down to almost nothing. Add in the right format, a sensible quality setting, and stripped metadata, and that same poster can shrink dramatically. Let's find where those megabytes are hiding.",
+   "seconds": 14.9,
+   "tokens_in": 2,
+   "tokens_out": 1797,
+   "cost_usd": 0.00216671,
+   "triggered": false,
+   "model_used": "claude-haiku-5-5",
+   "tools_used": [],
+   "checks": [
+    {
+     "type": "max_words",
+     "value": 140,
+     "passed": true,
+     "detail": "120 words"
+    },
+    {
+     "type": "max_grade",
+     "value": 9,
+     "passed": true,
+     "detail": "grade 8.2"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "in today's",
+      "let's dive",
+      "in this video",
+      "game-changer",
+      "it's important to note"
+     ],
+     "passed": true,
+     "detail": "none"
+    }
+   ]
+  },
+  {
+   "case": "explainer-intro",
+   "model": "claude-code:sonnet",
+   "mode": "without",
+   "repeat": 0,
+   "output": "Here's the thing nobody told me when I was teaching myself design: resolution and file size are not the same thing. I used to think a sharp, high-resolution image had to weigh a ton, and that a heavy file meant better quality. It doesn't.\n\nResolution is just how many pixels are in the image. File size is how much data it takes to describe those pixels. And those two numbers are connected, but they're not locked together.\n\nThink of it like packing a suitcase. Same clothes, but you can fold them neatly or stuff them in. Compression is the folding.\n\nIn this video, I'll show you how formats, compression, and a few smart habits let you keep your images crisp while your files stay small.",
+   "seconds": 12.2,
+   "tokens_in": 2,
+   "tokens_out": 215,
+   "cost_usd": 0.0227861,
+   "triggered": null,
+   "model_used": "claude-sonnet-5-5",
+   "tools_used": [],
+   "checks": [
+    {
+     "type": "max_words",
+     "value": 140,
+     "passed": true,
+     "detail": "125 words"
+    },
+    {
+     "type": "max_grade",
+     "value": 9,
+     "passed": true,
+     "detail": "grade 6.2"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "in today's",
+      "let's dive",
+      "in this video",
+      "game-changer",
+      "it's important to note"
+     ],
+     "passed": false,
+     "detail": "in this video"
+    }
+   ]
+  },
+  {
+   "case": "explainer-intro",
+   "model": "claude-code:sonnet",
+   "mode": "without",
+   "repeat": 1,
+   "output": "Here's something that confuses a lot of self-taught designers: you export a gorgeous, razor-sharp image, and it's three megabytes. Then you see a photo that looks just as sharp at two hundred kilobytes. What's going on?\n\nHere's the secret. Resolution and file size are not the same thing. Resolution is how many pixels you have. File size is how much information it takes to describe those pixels. And a lot of that information is repetitive, predictable, or stuff your eyes can't even notice.\n\nThink of it like giving directions. You wouldn't say \"grass, grass, grass, grass\" a thousand times. You'd say \"grass, a thousand times.\" That's compression, and it's the whole trick.",
+   "seconds": 12.2,
+   "tokens_in": 2,
+   "tokens_out": 226,
+   "cost_usd": 0.0228961,
+   "triggered": null,
+   "model_used": "claude-sonnet-5-5",
+   "tools_used": [],
+   "checks": [
+    {
+     "type": "max_words",
+     "value": 140,
+     "passed": true,
+     "detail": "112 words"
+    },
+    {
+     "type": "max_grade",
+     "value": 9,
+     "passed": true,
+     "detail": "grade 6.5"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "in today's",
+      "let's dive",
+      "in this video",
+      "game-changer",
+      "it's important to note"
+     ],
+     "passed": true,
+     "detail": "none"
+    }
+   ]
+  },
+  {
+   "case": "explainer-intro",
+   "model": "claude-code:sonnet",
+   "mode": "with",
+   "repeat": 0,
+   "output": "Here's a thing that confused me for years. I'd export a gorgeous, razor-sharp image, and the file would be three megabytes. Then I'd see a photo on a website that looked just as sharp, and it was two hundred kilobytes. What was going on?\n\nHere's the secret: resolution and file size are not the same thing. Resolution is how many pixels you have. File size is how much information it takes to describe those pixels. And a lot of that description is repetitive. A blue sky is thousands of nearly identical pixels, so compression can say \"mostly blue\" instead of listing every one.\n\nBy the end of this video, you'll know exactly which settings shrink your files without wrecking quality.",
+   "seconds": 11.8,
+   "tokens_in": 2,
+   "tokens_out": 218,
+   "cost_usd": 0.0233041,
+   "triggered": false,
+   "model_used": "claude-sonnet-5-5",
+   "tools_used": [],
+   "checks": [
+    {
+     "type": "max_words",
+     "value": 140,
+     "passed": true,
+     "detail": "120 words"
+    },
+    {
+     "type": "max_grade",
+     "value": 9,
+     "passed": true,
+     "detail": "grade 7.2"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "in today's",
+      "let's dive",
+      "in this video",
+      "game-changer",
+      "it's important to note"
+     ],
+     "passed": true,
+     "detail": "none"
+    }
+   ]
+  },
+  {
+   "case": "explainer-intro",
+   "model": "claude-code:sonnet",
+   "mode": "with",
+   "repeat": 1,
+   "output": "Hey, quick question before we start: how big do you think a high-resolution photo has to be? Most people I talk to say \"huge.\" And honestly, I believed that too when I was teaching myself design. But resolution and file size are two different things, and mixing them up is why so many of us export bloated files.\n\nResolution is just how many pixels are in your image. File size is how much data it takes to describe those pixels. Compression, format, and what's actually in the picture all change that second number. So today I'll show you why a sharp, high-resolution image can be surprisingly small, and exactly which settings to change when you export.",
+   "seconds": 12.3,
+   "tokens_in": 2,
+   "tokens_out": 188,
+   "cost_usd": 0.023004100000000003,
+   "triggered": false,
+   "model_used": "claude-sonnet-5-5",
+   "tools_used": [],
+   "checks": [
+    {
+     "type": "max_words",
+     "value": 140,
+     "passed": true,
+     "detail": "116 words"
+    },
+    {
+     "type": "max_grade",
+     "value": 9,
+     "passed": true,
+     "detail": "grade 8.6"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "in today's",
+      "let's dive",
+      "in this video",
+      "game-changer",
+      "it's important to note"
+     ],
+     "passed": true,
+     "detail": "none"
+    }
+   ]
+  },
+  {
+   "case": "explainer-intro",
+   "model": "claude-code:opus",
+   "mode": "without",
+   "repeat": 0,
+   "output": "Something that confused me when I was teaching myself design: I'd export a high-res image, and the file would be forty megabytes. Then I'd see someone else's photo, as sharp as mine, sitting at three hundred kilobytes. And I thought, what am I doing wrong? Here's the thing nobody told me: resolution and file size are not the same thing. Resolution is how many pixels you have. File size is how much data it takes to describe those pixels. And that second part depends heavily on how you save it: the format, the compression, the color depth, what's hidden in the metadata. So today, I'm going to show you why a huge image doesn't need to be a huge file.",
+   "seconds": 19.2,
+   "tokens_in": 2,
+   "tokens_out": 1381,
+   "cost_usd": 0.06946820000000001,
+   "triggered": null,
+   "model_used": "claude-opus-5-5",
+   "tools_used": [],
+   "checks": [
+    {
+     "type": "max_words",
+     "value": 140,
+     "passed": true,
+     "detail": "120 words"
+    },
+    {
+     "type": "max_grade",
+     "value": 9,
+     "passed": true,
+     "detail": "grade 7.5"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "in today's",
+      "let's dive",
+      "in this video",
+      "game-changer",
+      "it's important to note"
+     ],
+     "passed": true,
+     "detail": "none"
+    }
+   ]
+  },
+  {
+   "case": "explainer-intro",
+   "model": "claude-code:opus",
+   "mode": "without",
+   "repeat": 1,
+   "output": "When I started designing, I thought \"high-res\" meant \"huge file.\" If someone asked for a sharp image, I'd send them a fifty-megabyte monster and feel proud of it. It took me years to learn that resolution and file size are two different things.\n\nResolution is how many pixels you have. File size is how much data it takes to describe those pixels. Those two numbers don't have to grow together.\n\nThink about a photo of a clear blue sky. It has millions of pixels, but most of them are almost the same color. A good compression format notices that and stores it far more efficiently.\n\nSo in this video, I'll show you how to keep your images crisp while your files stay small.",
+   "seconds": 12.0,
+   "tokens_in": 2,
+   "tokens_out": 226,
+   "cost_usd": 0.0463842,
+   "triggered": null,
+   "model_used": "claude-opus-5-5",
+   "tools_used": [],
+   "checks": [
+    {
+     "type": "max_words",
+     "value": 140,
+     "passed": true,
+     "detail": "123 words"
+    },
+    {
+     "type": "max_grade",
+     "value": 9,
+     "passed": true,
+     "detail": "grade 6.5"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "in today's",
+      "let's dive",
+      "in this video",
+      "game-changer",
+      "it's important to note"
+     ],
+     "passed": false,
+     "detail": "in this video"
+    }
+   ]
+  },
+  {
+   "case": "explainer-intro",
+   "model": "claude-code:opus",
+   "mode": "with",
+   "repeat": 0,
+   "output": "Here's a number that confused me for years. A photo that's 4,000 by 3,000 pixels has twelve million pixels. Each pixel needs three bytes, one each for red, green and blue. Do the maths and that's thirty-six megabytes. So why is the JPEG on my desktop only three?\n\nResolution is how many pixels you have. File size is how much data it takes to describe them. Those are two different numbers.\n\nPicture a clear blue sky. Thousands of pixels, almost all the same colour. A JPEG doesn't save each one separately. It saves something closer to \"this patch is blue, getting slightly lighter,\" and moves on.\n\nNobody explained that to me when I was teaching myself design.",
+   "seconds": 21.8,
+   "tokens_in": 4,
+   "tokens_out": 1216,
+   "cost_usd": 0.10993720000000001,
+   "triggered": true,
+   "model_used": "claude-opus-5-5",
+   "tools_used": [
+    "Skill"
+   ],
+   "checks": [
+    {
+     "type": "max_words",
+     "value": 140,
+     "passed": true,
+     "detail": "117 words"
+    },
+    {
+     "type": "max_grade",
+     "value": 9,
+     "passed": true,
+     "detail": "grade 5.1"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "in today's",
+      "let's dive",
+      "in this video",
+      "game-changer",
+      "it's important to note"
+     ],
+     "passed": true,
+     "detail": "none"
+    }
+   ]
+  },
+  {
+   "case": "explainer-intro",
+   "model": "claude-code:opus",
+   "mode": "with",
+   "repeat": 1,
+   "output": "When I was teaching myself design, I assumed a bigger file meant a sharper image. If a photo came in at 200 kilobytes, I figured it was junk. I had that backwards.\n\nResolution is just how many pixels you've got. A photo that's 4000 by 3000 has twelve million of them. If you store it raw, each pixel takes three bytes, one each for red, green and blue. That comes to about 36 megabytes.\n\nNobody ships that. Save the same photo as a JPEG at quality 80 and it'll usually come out around three or four megabytes. It still has twelve million pixels, so the resolution hasn't changed. Put the two side by side and you probably can't tell which is which.\n\nSo where did the other thirty-odd megabytes go?",
+   "seconds": 26.2,
+   "tokens_in": 4,
+   "tokens_out": 1469,
+   "cost_usd": 0.1153324,
+   "triggered": true,
+   "model_used": "claude-opus-5-5",
+   "tools_used": [
+    "Skill"
+   ],
+   "checks": [
+    {
+     "type": "max_words",
+     "value": 140,
+     "passed": true,
+     "detail": "130 words"
+    },
+    {
+     "type": "max_grade",
+     "value": 9,
+     "passed": true,
+     "detail": "grade 5.6"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "in today's",
+      "let's dive",
+      "in this video",
+      "game-changer",
+      "it's important to note"
+     ],
+     "passed": true,
+     "detail": "none"
+    }
+   ]
+  },
+  {
+   "case": "explainer-intro",
+   "model": "codex:default",
+   "mode": "without",
+   "repeat": 0,
+   "output": "I used to think a tiny file meant a blurry image. So when I exported this photo and saw it was only four hundred kilobytes, I figured I’d messed something up.\n\nThen I checked the dimensions. Still four thousand pixels wide.\n\nHere’s what finally clicked for me. Pixel dimensions tell me how many pixels I’ve got. File size tells me how much space it takes to store them.\n\nLook at all that blue sky. Instead of saving the exact color of every single pixel, a JPEG can describe big stretches of nearly identical blue with very little data.\n\nNow look at the individual leaves on that tree. All those tiny edges and shadows take a lot more data to describe.",
+   "seconds": 17.4,
+   "tokens_in": null,
+   "tokens_out": null,
+   "cost_usd": null,
+   "triggered": null,
+   "model_used": "gpt-6.3-astra",
+   "tools_used": null,
+   "checks": [
+    {
+     "type": "max_words",
+     "value": 140,
+     "passed": true,
+     "detail": "120 words"
+    },
+    {
+     "type": "max_grade",
+     "value": 9,
+     "passed": true,
+     "detail": "grade 6.2"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "in today's",
+      "let's dive",
+      "in this video",
+      "game-changer",
+      "it's important to note"
+     ],
+     "passed": true,
+     "detail": "none"
+    }
+   ]
+  },
+  {
+   "case": "explainer-intro",
+   "model": "codex:default",
+   "mode": "without",
+   "repeat": 1,
+   "output": "I can take a photo that’s four thousand pixels wide, shrink the file by ninety percent, and still have a photo that’s four thousand pixels wide.\n\nWhen I first started designing, that sounded like a trick. Here’s what finally made it click for me.\n\nImagine I’m describing a design to you over the phone. It’s a blue square on a white background.\n\nI could tell you the color of every pixel, one by one. Or I could tell you how big the square is, where it goes, and which blue to use.\n\nSame picture. Way fewer words.\n\nThat’s the basic idea behind compression. Resolution tells me how many pixels I have. File size tells me how much space they take.",
+   "seconds": 19.4,
+   "tokens_in": null,
+   "tokens_out": null,
+   "cost_usd": null,
+   "triggered": null,
+   "model_used": "gpt-6.3-astra",
+   "tools_used": null,
+   "checks": [
+    {
+     "type": "max_words",
+     "value": 140,
+     "passed": true,
+     "detail": "120 words"
+    },
+    {
+     "type": "max_grade",
+     "value": 9,
+     "passed": true,
+     "detail": "grade 4.1"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "in today's",
+      "let's dive",
+      "in this video",
+      "game-changer",
+      "it's important to note"
+     ],
+     "passed": true,
+     "detail": "none"
+    }
+   ]
+  },
+  {
+   "case": "explainer-intro",
+   "model": "codex:default",
+   "mode": "with",
+   "repeat": 0,
+   "output": "I can take a photo that’s four thousand pixels wide, make the file much smaller, and still have four thousand pixels across.\n\nWatch what happens when I export this photo as a JPEG.\n\nI’m leaving the width and height alone. The only thing I’m changing is the quality slider.\n\nSee that blue sky? There are tiny shifts in color up there that I can barely see. JPEG can smooth out some of those differences, so it takes fewer bytes to store the image.\n\nNow I’ll zoom in to a hundred percent and look at the edges of the branches. If I start seeing little blocks or fuzzy outlines, I’ve pushed the slider too far. I’ll nudge it back up slightly.",
+   "seconds": 16.1,
+   "tokens_in": null,
+   "tokens_out": null,
+   "cost_usd": null,
+   "triggered": null,
+   "model_used": "gpt-6.3-astra",
+   "tools_used": null,
+   "checks": [
+    {
+     "type": "max_words",
+     "value": 140,
+     "passed": true,
+     "detail": "120 words"
+    },
+    {
+     "type": "max_grade",
+     "value": 9,
+     "passed": true,
+     "detail": "grade 4.9"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "in today's",
+      "let's dive",
+      "in this video",
+      "game-changer",
+      "it's important to note"
+     ],
+     "passed": true,
+     "detail": "none"
+    }
+   ]
+  },
+  {
+   "case": "explainer-intro",
+   "model": "codex:default",
+   "mode": "with",
+   "repeat": 1,
+   "output": "Say I’m designing a poster. I start with a solid blue background, then I add a little fine grain. Watch what happens when I save each version as a PNG.\n\nBoth versions are 4,000 pixels wide and 6,000 pixels tall. Same resolution. So why does the one with grain take up so much more space?\n\nWell, PNG compression is good at spotting patterns. In the plain blue version, every row of pixels looks exactly like the row above it. That’s easy to describe in very little space.\n\nOnce I add grain, the shade of blue changes randomly from pixel to pixel. There’s less repetition to work with, so the file needs more data to describe those same 24 million pixels.",
+   "seconds": 19.1,
+   "tokens_in": null,
+   "tokens_out": null,
+   "cost_usd": null,
+   "triggered": null,
+   "model_used": "gpt-6.3-astra",
+   "tools_used": null,
+   "checks": [
+    {
+     "type": "max_words",
+     "value": 140,
+     "passed": true,
+     "detail": "120 words"
+    },
+    {
+     "type": "max_grade",
+     "value": 9,
+     "passed": true,
+     "detail": "grade 4.6"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "in today's",
+      "let's dive",
+      "in this video",
+      "game-changer",
+      "it's important to note"
+     ],
+     "passed": true,
+     "detail": "none"
+    }
+   ]
+  },
+  {
+   "case": "explainer-intro",
+   "model": "codex:gpt-6.3-astra",
+   "mode": "without",
+   "repeat": 0,
+   "output": "I used to think a big, sharp image had to be a big file. Then I exported the same design twice. Both copies were three thousand pixels wide. One was eight megabytes. The other was under one. And on my screen, they looked identical.\n\nSo where did all that extra data go?\n\nHere’s how I picture it. Imagine I’m telling you how to draw a row of a thousand blue pixels. I could say “blue” a thousand times. Or I could just say, “Make the whole row blue.”\n\nThat’s one way compression works. I’ve described the exact same image using fewer words. The resolution stays the same. What changes is how much data I need to store all those pixels.",
+   "seconds": 16.7,
+   "tokens_in": null,
+   "tokens_out": null,
+   "cost_usd": null,
+   "triggered": null,
+   "model_used": "gpt-6.3-astra",
+   "tools_used": null,
+   "checks": [
+    {
+     "type": "max_words",
+     "value": 140,
+     "passed": true,
+     "detail": "120 words"
+    },
+    {
+     "type": "max_grade",
+     "value": 9,
+     "passed": true,
+     "detail": "grade 3.8"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "in today's",
+      "let's dive",
+      "in this video",
+      "game-changer",
+      "it's important to note"
+     ],
+     "passed": true,
+     "detail": "none"
+    }
+   ]
+  },
+  {
+   "case": "explainer-intro",
+   "model": "codex:gpt-6.3-astra",
+   "mode": "without",
+   "repeat": 1,
+   "output": "I used to think that if I made an image file smaller, I’d have to give up some of the detail.\n\nThen I exported the same photo twice.\n\nBoth versions were four thousand pixels wide. One was eight megabytes. The other was less than one.\n\nAnd when I put them side by side, I couldn’t tell the difference.\n\nSo what happened?\n\nWell, resolution tells me how many pixels I’ve got to work with. File size tells me how much space it takes to store them.\n\nAnd that depends on how they’re stored.\n\nTake this blue sky. Instead of saving every tiny shift in blue, JPEG compression can smooth out subtle differences my eyes barely notice.\n\nThat’s one trick JPEG uses.",
+   "seconds": 19.6,
+   "tokens_in": null,
+   "tokens_out": null,
+   "cost_usd": null,
+   "triggered": null,
+   "model_used": "gpt-6.3-astra",
+   "tools_used": null,
+   "checks": [
+    {
+     "type": "max_words",
+     "value": 140,
+     "passed": true,
+     "detail": "120 words"
+    },
+    {
+     "type": "max_grade",
+     "value": 9,
+     "passed": true,
+     "detail": "grade 4.0"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "in today's",
+      "let's dive",
+      "in this video",
+      "game-changer",
+      "it's important to note"
+     ],
+     "passed": true,
+     "detail": "none"
+    }
+   ]
+  },
+  {
+   "case": "explainer-intro",
+   "model": "codex:gpt-6.3-astra",
+   "mode": "with",
+   "repeat": 0,
+   "output": "I can shrink this file without making the photo a single pixel narrower.\n\nHere, I’ve got a photo that’s four thousand pixels wide. I’m going to export it as a JPEG twice, once at full quality and once at eighty percent.\n\nBoth copies are still four thousand pixels wide. So why does the second one take up less space?\n\nZoom in on the sky. See how the blue changes ever so slightly from one pixel to the next?\n\nJPEG can save space by rounding off some of those tiny differences.\n\nWhen I’m picking a quality setting, I check the edges of the buildings first. That’s where I usually spot little gray specks before I notice anything wrong with the sky.",
+   "seconds": 17.9,
+   "tokens_in": null,
+   "tokens_out": null,
+   "cost_usd": null,
+   "triggered": null,
+   "model_used": "gpt-6.3-astra",
+   "tools_used": null,
+   "checks": [
+    {
+     "type": "max_words",
+     "value": 140,
+     "passed": true,
+     "detail": "120 words"
+    },
+    {
+     "type": "max_grade",
+     "value": 9,
+     "passed": true,
+     "detail": "grade 5.0"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "in today's",
+      "let's dive",
+      "in this video",
+      "game-changer",
+      "it's important to note"
+     ],
+     "passed": true,
+     "detail": "none"
+    }
+   ]
+  },
+  {
+   "case": "explainer-intro",
+   "model": "codex:gpt-6.3-astra",
+   "mode": "with",
+   "repeat": 1,
+   "output": "I can take a photo that’s four thousand pixels wide, cut the file size in half, and still have a photo that’s four thousand pixels wide.\n\nSo where did all that extra data go?\n\nLet me show you what happens when I export this photo as a JPEG.\n\nSee that big patch of blue sky? If I zoom in far enough, you can see that almost every pixel is a slightly different shade of blue.\n\nNow, I’d have a pretty hard time picking out those differences at normal size. And that’s something JPEG compression takes advantage of.\n\nWhen I drag this quality slider down, I’m telling the encoder it can throw away some of that subtle variation in the sky.",
+   "seconds": 14.2,
+   "tokens_in": null,
+   "tokens_out": null,
+   "cost_usd": null,
+   "triggered": null,
+   "model_used": "gpt-6.3-astra",
+   "tools_used": null,
+   "checks": [
+    {
+     "type": "max_words",
+     "value": 140,
+     "passed": true,
+     "detail": "120 words"
+    },
+    {
+     "type": "max_grade",
+     "value": 9,
+     "passed": true,
+     "detail": "grade 6.4"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "in today's",
+      "let's dive",
+      "in this video",
+      "game-changer",
+      "it's important to note"
+     ],
+     "passed": true,
+     "detail": "none"
+    }
+   ]
+  },
+  {
+   "case": "rewrite-ai-draft",
+   "model": "claude-code:haiku",
+   "mode": "without",
+   "repeat": 0,
+   "output": "Choosing the right image format can make a real difference to how fast your site or app feels. PNG works fine for a lot of things, but it's not always the best pick. Newer formats like WebP and AVIF let you show great-looking images at much smaller file sizes.",
+   "seconds": 12.1,
+   "tokens_in": 2,
+   "tokens_out": 82,
+   "cost_usd": 0.00130121,
+   "triggered": null,
+   "model_used": "claude-haiku-5-5",
+   "tools_used": [],
+   "checks": [
+    {
+     "type": "include",
+     "value": [
+      "PNG",
+      "WebP",
+      "AVIF"
+     ],
+     "passed": true,
+     "detail": "all present"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "pivotal",
+      "unlock",
+      "leverag",
+      "seamless",
+      "stunning",
+      "landscape",
+      "fast-paced"
+     ],
+     "passed": true,
+     "detail": "none"
+    }
+   ]
+  },
+  {
+   "case": "rewrite-ai-draft",
+   "model": "claude-code:haiku",
+   "mode": "without",
+   "repeat": 1,
+   "output": "Choosing the right image format can make a real difference to how fast your site or app loads. PNG works well for a lot of things, but it isn't always the best pick. Newer formats like WebP and AVIF let you show great-looking images while cutting file sizes by a lot.",
+   "seconds": 12.4,
+   "tokens_in": 2,
+   "tokens_out": 85,
+   "cost_usd": 0.00130151,
+   "triggered": null,
+   "model_used": "claude-haiku-5-5",
+   "tools_used": [],
+   "checks": [
+    {
+     "type": "include",
+     "value": [
+      "PNG",
+      "WebP",
+      "AVIF"
+     ],
+     "passed": true,
+     "detail": "all present"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "pivotal",
+      "unlock",
+      "leverag",
+      "seamless",
+      "stunning",
+      "landscape",
+      "fast-paced"
+     ],
+     "passed": true,
+     "detail": "none"
+    }
+   ]
+  },
+  {
+   "case": "rewrite-ai-draft",
+   "model": "claude-code:haiku",
+   "mode": "with",
+   "repeat": 0,
+   "output": "Picking the right image format can make a real difference to how fast your site loads. PNG is flexible, but it isn't always the best fit. WebP and AVIF can look just as good while cutting file sizes a lot.",
+   "seconds": 12.7,
+   "tokens_in": 2,
+   "tokens_out": 194,
+   "cost_usd": 0.0013820100000000001,
+   "triggered": false,
+   "model_used": "claude-haiku-5-5",
+   "tools_used": [],
+   "checks": [
+    {
+     "type": "include",
+     "value": [
+      "PNG",
+      "WebP",
+      "AVIF"
+     ],
+     "passed": true,
+     "detail": "all present"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "pivotal",
+      "unlock",
+      "leverag",
+      "seamless",
+      "stunning",
+      "landscape",
+      "fast-paced"
+     ],
+     "passed": true,
+     "detail": "none"
+    }
+   ]
+  },
+  {
+   "case": "rewrite-ai-draft",
+   "model": "claude-code:haiku",
+   "mode": "with",
+   "repeat": 1,
+   "output": "Choosing the right image format can make a real difference to performance. PNG is a solid all-rounder, but it isn't always the best fit. Newer formats like WebP and AVIF let you keep images looking great while cutting file sizes a lot.",
+   "seconds": 12.4,
+   "tokens_in": 2,
+   "tokens_out": 530,
+   "cost_usd": 0.00154921,
+   "triggered": false,
+   "model_used": "claude-haiku-5-5",
+   "tools_used": [],
+   "checks": [
+    {
+     "type": "include",
+     "value": [
+      "PNG",
+      "WebP",
+      "AVIF"
+     ],
+     "passed": true,
+     "detail": "all present"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "pivotal",
+      "unlock",
+      "leverag",
+      "seamless",
+      "stunning",
+      "landscape",
+      "fast-paced"
+     ],
+     "passed": true,
+     "detail": "none"
+    }
+   ]
+  },
+  {
+   "case": "rewrite-ai-draft",
+   "model": "claude-code:sonnet",
+   "mode": "without",
+   "repeat": 0,
+   "output": "Picking the right image format can make a real difference to how fast your pages load. PNG is versatile, but it isn't always the best choice. If you switch to modern formats like WebP and AVIF, you can still deliver great-looking images while cutting file sizes dramatically.",
+   "seconds": 12.3,
+   "tokens_in": 2,
+   "tokens_out": 86,
+   "cost_usd": 0.0218321,
+   "triggered": null,
+   "model_used": "claude-sonnet-5-5",
+   "tools_used": [],
+   "checks": [
+    {
+     "type": "include",
+     "value": [
+      "PNG",
+      "WebP",
+      "AVIF"
+     ],
+     "passed": true,
+     "detail": "all present"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "pivotal",
+      "unlock",
+      "leverag",
+      "seamless",
+      "stunning",
+      "landscape",
+      "fast-paced"
+     ],
+     "passed": true,
+     "detail": "none"
+    }
+   ]
+  },
+  {
+   "case": "rewrite-ai-draft",
+   "model": "claude-code:sonnet",
+   "mode": "without",
+   "repeat": 1,
+   "output": "Picking an image format matters more than most people think, and it can make your pages noticeably faster. PNG works for a lot of things, but it isn't always the best option. If you switch to newer formats like WebP and AVIF, your images can still look great while the files get much smaller.",
+   "seconds": 12.3,
+   "tokens_in": 2,
+   "tokens_out": 85,
+   "cost_usd": 0.021814100000000003,
+   "triggered": null,
+   "model_used": "claude-sonnet-5-5",
+   "tools_used": [],
+   "checks": [
+    {
+     "type": "include",
+     "value": [
+      "PNG",
+      "WebP",
+      "AVIF"
+     ],
+     "passed": true,
+     "detail": "all present"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "pivotal",
+      "unlock",
+      "leverag",
+      "seamless",
+      "stunning",
+      "landscape",
+      "fast-paced"
+     ],
+     "passed": true,
+     "detail": "none"
+    }
+   ]
+  },
+  {
+   "case": "rewrite-ai-draft",
+   "model": "claude-code:sonnet",
+   "mode": "with",
+   "repeat": 0,
+   "output": "PNG works fine for a lot of things, but it isn't always the best pick. Choosing the right image format can make a real difference to performance. If you switch to modern formats like WebP and AVIF, you can still serve great-looking images while cutting file sizes by a lot.",
+   "seconds": 12.7,
+   "tokens_in": 2,
+   "tokens_out": 86,
+   "cost_usd": 0.0223281,
+   "triggered": false,
+   "model_used": "claude-sonnet-5-5",
+   "tools_used": [],
+   "checks": [
+    {
+     "type": "include",
+     "value": [
+      "PNG",
+      "WebP",
+      "AVIF"
+     ],
+     "passed": true,
+     "detail": "all present"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "pivotal",
+      "unlock",
+      "leverag",
+      "seamless",
+      "stunning",
+      "landscape",
+      "fast-paced"
+     ],
+     "passed": true,
+     "detail": "none"
+    }
+   ]
+  },
+  {
+   "case": "rewrite-ai-draft",
+   "model": "claude-code:sonnet",
+   "mode": "with",
+   "repeat": 1,
+   "output": "Which image format you pick can make your pages noticeably faster. PNG works for a lot of things, but it isn't always the best option. If you switch to WebP or AVIF, your images still look great and the files get much smaller.",
+   "seconds": 13.0,
+   "tokens_in": 2,
+   "tokens_out": 203,
+   "cost_usd": 0.023498099999999997,
+   "triggered": false,
+   "model_used": "claude-sonnet-5-5",
+   "tools_used": [],
+   "checks": [
+    {
+     "type": "include",
+     "value": [
+      "PNG",
+      "WebP",
+      "AVIF"
+     ],
+     "passed": true,
+     "detail": "all present"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "pivotal",
+      "unlock",
+      "leverag",
+      "seamless",
+      "stunning",
+      "landscape",
+      "fast-paced"
+     ],
+     "passed": true,
+     "detail": "none"
+    }
+   ]
+  },
+  {
+   "case": "rewrite-ai-draft",
+   "model": "claude-code:opus",
+   "mode": "without",
+   "repeat": 0,
+   "output": "If you need images to load faster, it's worth thinking about which format you use. PNG works for a lot of things, but it isn't always the best option. Newer formats like WebP and AVIF can make your files a lot smaller and still look great.",
+   "seconds": 12.6,
+   "tokens_in": 2,
+   "tokens_out": 74,
+   "cost_usd": 0.0439842,
+   "triggered": null,
+   "model_used": "claude-opus-5-5",
+   "tools_used": [],
+   "checks": [
+    {
+     "type": "include",
+     "value": [
+      "PNG",
+      "WebP",
+      "AVIF"
+     ],
+     "passed": true,
+     "detail": "all present"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "pivotal",
+      "unlock",
+      "leverag",
+      "seamless",
+      "stunning",
+      "landscape",
+      "fast-paced"
+     ],
+     "passed": true,
+     "detail": "none"
+    }
+   ]
+  },
+  {
+   "case": "rewrite-ai-draft",
+   "model": "claude-code:opus",
+   "mode": "without",
+   "repeat": 1,
+   "output": "Picking the right image format can make your site a lot faster. PNG handles plenty of jobs, but it isn't always the best option. Newer formats like WebP and AVIF still look great and make files much smaller.",
+   "seconds": 12.3,
+   "tokens_in": 2,
+   "tokens_out": 67,
+   "cost_usd": 0.043860199999999995,
+   "triggered": null,
+   "model_used": "claude-opus-5-5",
+   "tools_used": [],
+   "checks": [
+    {
+     "type": "include",
+     "value": [
+      "PNG",
+      "WebP",
+      "AVIF"
+     ],
+     "passed": true,
+     "detail": "all present"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "pivotal",
+      "unlock",
+      "leverag",
+      "seamless",
+      "stunning",
+      "landscape",
+      "fast-paced"
+     ],
+     "passed": true,
+     "detail": "none"
+    }
+   ]
+  },
+  {
+   "case": "rewrite-ai-draft",
+   "model": "claude-code:opus",
+   "mode": "with",
+   "repeat": 0,
+   "output": "The image format you pick can make a real difference to how fast your pages load. PNG handles a lot of jobs well, but it isn't always the best option. Newer formats like WebP and AVIF give you images that look just as good at much smaller file sizes.",
+   "seconds": 14.8,
+   "tokens_in": 4,
+   "tokens_out": 463,
+   "cost_usd": 0.09786120000000001,
+   "triggered": true,
+   "model_used": "claude-opus-5-5",
+   "tools_used": [
+    "Skill"
+   ],
+   "checks": [
+    {
+     "type": "include",
+     "value": [
+      "PNG",
+      "WebP",
+      "AVIF"
+     ],
+     "passed": true,
+     "detail": "all present"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "pivotal",
+      "unlock",
+      "leverag",
+      "seamless",
+      "stunning",
+      "landscape",
+      "fast-paced"
+     ],
+     "passed": true,
+     "detail": "none"
+    }
+   ]
+  },
+  {
+   "case": "rewrite-ai-draft",
+   "model": "claude-code:opus",
+   "mode": "with",
+   "repeat": 1,
+   "output": "The image format you choose can make a big difference to how fast your pages load. PNG works for lots of things, but it isn't always the best pick. Newer formats like WebP and AVIF let you show images that still look great at a much smaller file size.",
+   "seconds": 15.4,
+   "tokens_in": 4,
+   "tokens_out": 403,
+   "cost_usd": 0.09426120000000002,
+   "triggered": true,
+   "model_used": "claude-opus-5-5",
+   "tools_used": [
+    "Skill"
+   ],
+   "checks": [
+    {
+     "type": "include",
+     "value": [
+      "PNG",
+      "WebP",
+      "AVIF"
+     ],
+     "passed": true,
+     "detail": "all present"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "pivotal",
+      "unlock",
+      "leverag",
+      "seamless",
+      "stunning",
+      "landscape",
+      "fast-paced"
+     ],
+     "passed": true,
+     "detail": "none"
+    }
+   ]
+  },
+  {
+   "case": "rewrite-ai-draft",
+   "model": "codex:default",
+   "mode": "without",
+   "repeat": 0,
+   "output": "Choosing the right image format can make a big difference in how quickly a page loads. PNG is versatile, but it’s not always the best choice. Modern formats like WebP and AVIF can make image files much smaller while keeping them looking great.",
+   "seconds": 7.4,
+   "tokens_in": null,
+   "tokens_out": null,
+   "cost_usd": null,
+   "triggered": null,
+   "model_used": "gpt-6.3-astra",
+   "tools_used": null,
+   "checks": [
+    {
+     "type": "include",
+     "value": [
+      "PNG",
+      "WebP",
+      "AVIF"
+     ],
+     "passed": true,
+     "detail": "all present"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "pivotal",
+      "unlock",
+      "leverag",
+      "seamless",
+      "stunning",
+      "landscape",
+      "fast-paced"
+     ],
+     "passed": true,
+     "detail": "none"
+    }
+   ]
+  },
+  {
+   "case": "rewrite-ai-draft",
+   "model": "codex:default",
+   "mode": "without",
+   "repeat": 1,
+   "output": "Choosing the right image format can make a big difference in how quickly a page loads. PNG is versatile, but it isn’t always the best choice. Modern formats like WebP and AVIF can give creators much smaller files while keeping images looking sharp.",
+   "seconds": 7.4,
+   "tokens_in": null,
+   "tokens_out": null,
+   "cost_usd": null,
+   "triggered": null,
+   "model_used": "gpt-6.3-astra",
+   "tools_used": null,
+   "checks": [
+    {
+     "type": "include",
+     "value": [
+      "PNG",
+      "WebP",
+      "AVIF"
+     ],
+     "passed": true,
+     "detail": "all present"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "pivotal",
+      "unlock",
+      "leverag",
+      "seamless",
+      "stunning",
+      "landscape",
+      "fast-paced"
+     ],
+     "passed": true,
+     "detail": "none"
+    }
+   ]
+  },
+  {
+   "case": "rewrite-ai-draft",
+   "model": "codex:default",
+   "mode": "with",
+   "repeat": 0,
+   "output": "The image format you choose can make a big difference in how fast a page loads. PNG works well in many situations, but newer formats like WebP and AVIF can give you great-looking images at a fraction of the file size.",
+   "seconds": 7.6,
+   "tokens_in": null,
+   "tokens_out": null,
+   "cost_usd": null,
+   "triggered": null,
+   "model_used": "gpt-6.3-astra",
+   "tools_used": null,
+   "checks": [
+    {
+     "type": "include",
+     "value": [
+      "PNG",
+      "WebP",
+      "AVIF"
+     ],
+     "passed": true,
+     "detail": "all present"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "pivotal",
+      "unlock",
+      "leverag",
+      "seamless",
+      "stunning",
+      "landscape",
+      "fast-paced"
+     ],
+     "passed": true,
+     "detail": "none"
+    }
+   ]
+  },
+  {
+   "case": "rewrite-ai-draft",
+   "model": "codex:default",
+   "mode": "with",
+   "repeat": 1,
+   "output": "The image format you choose can make a big difference in how fast a page loads. PNG works well for many uses, but newer formats like WebP and AVIF can give you the same visual quality with much smaller files.",
+   "seconds": 7.3,
+   "tokens_in": null,
+   "tokens_out": null,
+   "cost_usd": null,
+   "triggered": null,
+   "model_used": "gpt-6.3-astra",
+   "tools_used": null,
+   "checks": [
+    {
+     "type": "include",
+     "value": [
+      "PNG",
+      "WebP",
+      "AVIF"
+     ],
+     "passed": true,
+     "detail": "all present"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "pivotal",
+      "unlock",
+      "leverag",
+      "seamless",
+      "stunning",
+      "landscape",
+      "fast-paced"
+     ],
+     "passed": true,
+     "detail": "none"
+    }
+   ]
+  },
+  {
+   "case": "rewrite-ai-draft",
+   "model": "codex:gpt-6.3-astra",
+   "mode": "without",
+   "repeat": 0,
+   "output": "Things move fast online, and choosing the right image format can make a big difference in performance. PNG is versatile, but it’s not always the best choice. Modern formats like WebP and AVIF make it easy for creators to deliver great-looking images with much smaller file sizes.",
+   "seconds": 8.0,
+   "tokens_in": null,
+   "tokens_out": null,
+   "cost_usd": null,
+   "triggered": null,
+   "model_used": "gpt-6.3-astra",
+   "tools_used": null,
+   "checks": [
+    {
+     "type": "include",
+     "value": [
+      "PNG",
+      "WebP",
+      "AVIF"
+     ],
+     "passed": true,
+     "detail": "all present"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "pivotal",
+      "unlock",
+      "leverag",
+      "seamless",
+      "stunning",
+      "landscape",
+      "fast-paced"
+     ],
+     "passed": true,
+     "detail": "none"
+    }
+   ]
+  },
+  {
+   "case": "rewrite-ai-draft",
+   "model": "codex:gpt-6.3-astra",
+   "mode": "without",
+   "repeat": 1,
+   "output": "With digital technology changing so quickly, choosing the right image format can make a big difference in performance. PNG is versatile, but it’s not always the best choice. Modern formats like WebP and AVIF make it easy to deliver great-looking images at a fraction of the file size.",
+   "seconds": 7.4,
+   "tokens_in": null,
+   "tokens_out": null,
+   "cost_usd": null,
+   "triggered": null,
+   "model_used": "gpt-6.3-astra",
+   "tools_used": null,
+   "checks": [
+    {
+     "type": "include",
+     "value": [
+      "PNG",
+      "WebP",
+      "AVIF"
+     ],
+     "passed": true,
+     "detail": "all present"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "pivotal",
+      "unlock",
+      "leverag",
+      "seamless",
+      "stunning",
+      "landscape",
+      "fast-paced"
+     ],
+     "passed": true,
+     "detail": "none"
+    }
+   ]
+  },
+  {
+   "case": "rewrite-ai-draft",
+   "model": "codex:gpt-6.3-astra",
+   "mode": "with",
+   "repeat": 0,
+   "output": "Choosing the right image format can make your pages load much faster. PNG works well for a lot of images, but switching to a newer format like WebP or AVIF can give you much smaller files that still look great.",
+   "seconds": 7.1,
+   "tokens_in": null,
+   "tokens_out": null,
+   "cost_usd": null,
+   "triggered": null,
+   "model_used": "gpt-6.3-astra",
+   "tools_used": null,
+   "checks": [
+    {
+     "type": "include",
+     "value": [
+      "PNG",
+      "WebP",
+      "AVIF"
+     ],
+     "passed": true,
+     "detail": "all present"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "pivotal",
+      "unlock",
+      "leverag",
+      "seamless",
+      "stunning",
+      "landscape",
+      "fast-paced"
+     ],
+     "passed": true,
+     "detail": "none"
+    }
+   ]
+  },
+  {
+   "case": "rewrite-ai-draft",
+   "model": "codex:gpt-6.3-astra",
+   "mode": "with",
+   "repeat": 1,
+   "output": "The image format you choose can make a big difference in how fast a page loads. PNG works well for plenty of images, but WebP and AVIF can often give you the same visual quality at a fraction of the file size.",
+   "seconds": 7.3,
+   "tokens_in": null,
+   "tokens_out": null,
+   "cost_usd": null,
+   "triggered": null,
+   "model_used": "gpt-6.3-astra",
+   "tools_used": null,
+   "checks": [
+    {
+     "type": "include",
+     "value": [
+      "PNG",
+      "WebP",
+      "AVIF"
+     ],
+     "passed": true,
+     "detail": "all present"
+    },
+    {
+     "type": "avoid",
+     "value": [
+      "pivotal",
+      "unlock",
+      "leverag",
+      "seamless",
+      "stunning",
+      "landscape",
+      "fast-paced"
+     ],
+     "passed": true,
+     "detail": "none"
+    }
+   ]
+  }
+ ],
+ "judge": "codex:default",
+ "judgments": [
+  {
+   "case": "explainer-intro",
+   "model": "claude-code:haiku",
+   "repeat": 0,
+   "with_was": "A",
+   "reason": "A gives a clearer, more accurate explanation through the contrast between flat color and noisy textures, while B invents numerical examples and misleadingly attributes most file size to unnecessary data, despite its stronger first-person voice.",
+   "winner": "with"
+  },
+  {
+   "case": "explainer-intro",
+   "model": "claude-code:haiku",
+   "repeat": 1,
+   "with_was": "A",
+   "reason": "A invents a poster and file measurements, but B adds a more elaborate fictional client history, an unspoken “Hook” label and an unsupported claim about every export, making A closer to the requested spoken script.",
+   "winner": "with"
+  },
+  {
+   "case": "explainer-intro",
+   "model": "claude-code:opus",
+   "repeat": 0,
+   "with_was": "B",
+   "reason": "Both invent personal examples, but A meets the 120-word requirement and avoids B’s misleading claim that every pixel needs three bytes.",
+   "winner": "without"
+  },
+  {
+   "case": "explainer-intro",
+   "model": "claude-code:opus",
+   "repeat": 1,
+   "with_was": "A",
+   "reason": "B invents a personal anecdote and ends with a generic teaser, but its blue-sky example explains compression clearly, while A relies on more unsupported numbers and misleading generalisations about raw images and JPEG file sizes.",
+   "winner": "without"
+  },
+  {
+   "case": "explainer-intro",
+   "model": "claude-code:sonnet",
+   "repeat": 0,
+   "with_was": "A",
+   "reason": "B sounds conversational and avoids A’s invented export anecdote and precise file sizes, though its suitcase analogy and closing promise feel generic.",
+   "winner": "without"
+  },
+  {
+   "case": "explainer-intro",
+   "model": "claude-code:sonnet",
+   "repeat": 1,
+   "with_was": "A",
+   "reason": "A uses a more natural first-person voice and explains the distinction accurately, while B invents file sizes, leans on hype and oversimplifies compression as the whole trick.",
+   "winner": "with"
+  },
+  {
+   "case": "explainer-intro",
+   "model": "codex:default",
+   "repeat": 0,
+   "with_was": "B",
+   "reason": "Both invent photo details and numbers, but B avoids A’s fabricated personal anecdote and sounds like a practicing designer by explaining exactly when to nudge the quality slider back up.",
+   "winner": "with"
+  },
+  {
+   "case": "explainer-intro",
+   "model": "codex:default",
+   "repeat": 1,
+   "with_was": "A",
+   "reason": "A’s hypothetical PNG comparison sounds like a designer explaining a familiar technique, while B invents a personal backstory and makes an unsupported ninety-percent compression claim.",
+   "winner": "with"
+  },
+  {
+   "case": "explainer-intro",
+   "model": "codex:gpt-6.3-astra",
+   "repeat": 0,
+   "with_was": "B",
+   "reason": "A explains compression clearly through a hypothetical example, while B relies more heavily on an invented photo, its contents and specific export settings, though both fabricate details.",
+   "winner": "without"
+  },
+  {
+   "case": "explainer-intro",
+   "model": "codex:gpt-6.3-astra",
+   "repeat": 1,
+   "with_was": "A",
+   "reason": "A’s live walkthrough of the JPEG quality slider sounds more like a designer at work, and while both invent specifics, B adds an unsupported personal anecdote with precise file sizes and a side-by-side comparison.",
+   "winner": "with"
+  },
+  {
+   "case": "rewrite-ai-draft",
+   "model": "claude-code:haiku",
+   "repeat": 0,
+   "with_was": "A",
+   "reason": "A is tighter and more direct, with a concrete reference to load speed, while B introduces an app the original never mentions and uses vaguer phrasing about how fast it feels.",
+   "winner": "with"
+  },
+  {
+   "case": "rewrite-ai-draft",
+   "model": "claude-code:haiku",
+   "repeat": 1,
+   "with_was": "B",
+   "reason": "B sounds natural and preserves the original performance claim, while A narrows it to site or app loading speeds without support from the source.",
+   "winner": "with"
+  },
+  {
+   "case": "rewrite-ai-draft",
+   "model": "claude-code:opus",
+   "repeat": 0,
+   "with_was": "B",
+   "reason": "A sounds conversational and preserves the original’s qualified claim, while B introduces page loading and promises equivalent image quality without qualification.",
+   "winner": "without"
+  },
+  {
+   "case": "rewrite-ai-draft",
+   "model": "claude-code:opus",
+   "repeat": 1,
+   "with_was": "B",
+   "reason": "B makes the performance benefit concrete by naming page load speed and more accurately describes the images as looking great, while keeping a natural, conversational tone.",
+   "winner": "with"
+  },
+  {
+   "case": "rewrite-ai-draft",
+   "model": "claude-code:sonnet",
+   "repeat": 0,
+   "with_was": "A",
+   "reason": "A sounds more conversational, avoids B’s hype word “dramatically,” and preserves the broader performance claim without introducing an unsupported assumption about web pages.",
+   "winner": "with"
+  },
+  {
+   "case": "rewrite-ai-draft",
+   "model": "claude-code:sonnet",
+   "repeat": 1,
+   "with_was": "A",
+   "reason": "A gets straight to the practical benefit, while B adds filler and an unsupported claim about what most people think.",
+   "winner": "with"
+  },
+  {
+   "case": "rewrite-ai-draft",
+   "model": "codex:default",
+   "repeat": 0,
+   "with_was": "A",
+   "reason": "B preserves every claim in plain, natural language, while A’s “a fraction of the file size” suggests a stronger reduction than the original establishes.",
+   "winner": "without"
+  },
+  {
+   "case": "rewrite-ai-draft",
+   "model": "codex:default",
+   "repeat": 1,
+   "with_was": "B",
+   "reason": "A sounds natural and preserves the original claims, while B promises the same visual quality, which the source never guarantees.",
+   "winner": "without"
+  },
+  {
+   "case": "rewrite-ai-draft",
+   "model": "codex:gpt-6.3-astra",
+   "repeat": 0,
+   "with_was": "B",
+   "reason": "A preserves every claim in plain language, while B sounds more natural but narrows performance gains to page loading and drops the ease of delivery.",
+   "winner": "without"
+  },
+  {
+   "case": "rewrite-ai-draft",
+   "model": "codex:gpt-6.3-astra",
+   "repeat": 1,
+   "with_was": "A",
+   "reason": "B preserves more of the original facts, while A narrows performance to page load speed and introduces an unsupported claim about matching visual quality.",
+   "winner": "without"
+  },
+  {
+   "case": "short-caption",
+   "model": "claude-code:haiku",
+   "repeat": 0,
+   "with_was": "B",
+   "reason": "Both invent details, but B’s clipped rhythm sounds more personal, and it takes fewer liberties than A, which adds cash, a dramatic swim and a plan to bring a faster boat.",
+   "winner": "with"
+  },
+  {
+   "case": "short-caption",
+   "model": "claude-code:haiku",
+   "repeat": 1,
+   "with_was": "A",
+   "reason": "Both invent details, but A has a more natural first-person rhythm and avoids B’s forced Vinewood comparison, invented reaction and promotional filler.",
+   "winner": "with"
+  },
+  {
+   "case": "short-caption",
+   "model": "claude-code:opus",
+   "repeat": 0,
+   "with_was": "B",
+   "reason": "Both invent substantial details, but B has a more distinctive first-person voice and varied rhythm, while A adds generic hype, emojis and a clichéd rhetorical ending.",
+   "winner": "with"
+  },
+  {
+   "case": "short-caption",
+   "model": "claude-code:opus",
+   "repeat": 1,
+   "with_was": "B",
+   "reason": "Both invent details like the timing and spotlight, but B adds fewer unsupported specifics and sounds more natural without A’s scripted questions, hype and engagement bait.",
+   "winner": "with"
+  },
+  {
+   "case": "short-caption",
+   "model": "claude-code:sonnet",
+   "repeat": 0,
+   "with_was": "A",
+   "reason": "A has a more natural first-person voice and fewer invented details, though it still adds a shoreline location, a ten-second window and a spotlight, while B invents a midnight swim, a dive and a narrow escape amid clichéd hype.",
+   "winner": "with"
+  },
+  {
+   "case": "short-caption",
+   "model": "claude-code:sonnet",
+   "repeat": 1,
+   "with_was": "A",
+   "reason": "A has a more natural first-person rhythm and fewer generic flourishes, though both invent details, including the spotlight and the narrator grabbing the stash.",
+   "winner": "with"
+  },
+  {
+   "case": "short-caption",
+   "model": "codex:default",
+   "repeat": 0,
+   "with_was": "B",
+   "reason": "B invents a five-second interval, but its wry shift from feeling clever to getting chased off captures a personal perspective while preserving the stated events more closely than A’s invented swim back.",
+   "winner": "with"
+  },
+  {
+   "case": "short-caption",
+   "model": "codex:default",
+   "repeat": 1,
+   "with_was": "A",
+   "reason": "A has a dry, personal voice and stays closer to the task, though it invents other lawn ornaments, while B adds the boat lighting the narrator up and chasing them halfway back to Vice City.",
+   "winner": "with"
+  },
+  {
+   "case": "short-caption",
+   "model": "codex:gpt-6.3-astra",
+   "repeat": 0,
+   "with_was": "A",
+   "reason": "A’s dry closing line sounds personal, and although “last night” adds unsupported timing, B invents both the boat lighting the narrator up and a chase all the way to the mainland.",
+   "winner": "with"
+  },
+  {
+   "case": "short-caption",
+   "model": "codex:gpt-6.3-astra",
+   "repeat": 1,
+   "with_was": "A",
+   "reason": "A’s dry, conversational punchline feels personal and stays closer to the task, while B invents a three-second interval and a chase back to the mainland.",
+   "winner": "with"
+  }
+ ]
+}
