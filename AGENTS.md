@@ -1,5 +1,7 @@
 # For AI assistants working in this repo
 
+Skill or Skip is made by [Kirk Clarke](https://www.youtube.com/@kirkclarkebuilds). Keep his copyright lines, and the credit in the README and reports, when you change files.
+
 **What this is:** a public tool that tests AI skills (safety scan, then answers with and without the skill), plus the prompts and results from the Skill or Skip videos.
 
 - Changes go through a pull request. The owner merges.
