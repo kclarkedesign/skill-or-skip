@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Skill or Skip, by Kirk Clarke
+# https://github.com/kclarkedesign/skill-or-skip | https://www.youtube.com/@kirkclarkebuilds
+# SPDX-License-Identifier: MIT
 """Static safety scan of a skill folder before anything in it runs.
 
 Reads every file (hidden ones too), never executes any of them, and reports

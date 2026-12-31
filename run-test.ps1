@@ -1,3 +1,7 @@
+# Skill or Skip, by Kirk Clarke
+# https://github.com/kclarkedesign/skill-or-skip | https://www.youtube.com/@kirkclarkebuilds
+# SPDX-License-Identifier: MIT
+#
 # skill-or-skip on Windows: scan, run, grade and report in one go, using your own plan sign-ins.
 # Usage (from PowerShell):
 #   powershell -ExecutionPolicy Bypass -File .\run-test.ps1 -Skill <skill folder> -Tests <tests.json> [options]

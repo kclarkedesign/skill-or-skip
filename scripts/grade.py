@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Skill or Skip, by Kirk Clarke
+# https://github.com/kclarkedesign/skill-or-skip | https://www.youtube.com/@kirkclarkebuilds
+# SPDX-License-Identifier: MIT
 """Score a run: fixed checks on every output, then an optional blind judge per pair.
 
 Usage: grade.py <run-dir> [--judge provider:model | --no-judge]

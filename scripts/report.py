@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Skill or Skip, by Kirk Clarke
+# https://github.com/kclarkedesign/skill-or-skip | https://www.youtube.com/@kirkclarkebuilds
+# SPDX-License-Identifier: MIT
 """Turn a graded run into one self-contained HTML page: verdict, scoreboard, by task, safety, blind test.
 
 Plain HTML and system fonts: it loads nothing from the internet and follows the reader's light or dark setting.
@@ -193,6 +196,7 @@ def by_task(results: dict) -> list[dict]:
 PAGE = r"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>__TITLE__</title>
+<meta name="generator" content="Skill or Skip by Kirk Clarke, https://github.com/kclarkedesign/skill-or-skip">
 <style>
 /* A plain look: the reader's own system font, one light and one dark set of colors, nothing loaded from the internet.
    Blue means the skill won, orange means the answer without it won. */

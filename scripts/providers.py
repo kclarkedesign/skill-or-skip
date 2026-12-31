@@ -1,3 +1,6 @@
+# Skill or Skip, by Kirk Clarke
+# https://github.com/kclarkedesign/skill-or-skip | https://www.youtube.com/@kirkclarkebuilds
+# SPDX-License-Identifier: MIT
 """One call shape for every model: ask(model_ref, system, prompt) -> Reply.
 
 model_ref is "provider:model", e.g. "claude-code:sonnet", "codex:<model>" (ChatGPT plan), "gemini-cli:<model>" (Google account),

@@ -4,6 +4,7 @@
 
 - Changes go through a pull request. The owner merges.
 - Run `python3 scripts/check.py` before pushing. It calls no models.
+- Every script starts with the credit and license lines (copy them from any file in `scripts/`).
 - Standard library only, Python 3.10 and up.
 - Everything here is public. No keys, logs, home-folder paths or other private details.
 - Don't copy a tested skill into this repo. Link to the author's repo at the commit that was tested.
