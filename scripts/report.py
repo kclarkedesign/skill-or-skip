@@ -176,7 +176,7 @@ def headline(rows: list[dict]) -> str:
         return "Not enough runs to say yet."
     if good:
         return f"{names(good)} did better with it." + (f" {names(bad)} did better without it." if bad else "")
-    return "Skip it for now. No model did clearly better with it."
+    return "No model did clearly better with it."
 
 
 def by_task(results: dict) -> list[dict]:

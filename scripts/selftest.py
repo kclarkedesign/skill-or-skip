@@ -361,6 +361,14 @@ def test_commit_txt_beats_a_git_lab_but_not_a_skills_own_git(tmp: Path) -> None:
     assert run.source_of(clone)["commit"] == clone_commit, run.source_of(clone)
 
 
+def test_labels_describe_instead_of_ordering(tmp: Path) -> None:
+    rows = {tone: {"name": tone, "tone": tone} for tone in ("good", "bad", "neutral", "none")}
+    headlines = [report.headline([rows[t] for t in mix]) for mix in (["good"], ["good", "bad"], ["bad"], ["neutral"], ["bad", "neutral"], ["none"])]
+    for text in [*report.ADVICE.values(), *headlines]:
+        first = text.lower().split()[0]
+        assert first not in {"skip", "use", "don't", "install", "remove", "just", "keep"}, text
+
+
 def main() -> int:
     checks = [(n, f) for n, f in sorted(globals().items()) if n.startswith("test_")]
     failed = 0
