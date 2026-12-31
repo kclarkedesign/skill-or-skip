@@ -11,6 +11,8 @@ argument-hint: "<github-url or path> [models...]"
 
 # Skill or Skip
 
+By Kirk Clarke ([YouTube](https://www.youtube.com/@kirkclarkebuilds), [source](https://github.com/kclarkedesign/skill-or-skip)).
+
 Answer two questions about a skill before it goes anywhere near a real project: **is it safe**, and **does it actually help, and on which model**. Models change every few months, so the second question has no permanent answer; this keeps the test so it can be re-run when a new one ships.
 
 Scripts live in `scripts/` next to this file and use only the Python standard library. Run them with `python3 <this skill's folder>/scripts/<name>.py`.

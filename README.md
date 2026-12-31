@@ -2,12 +2,14 @@
 
 A small tool for testing AI skills before you install them.
 
+By Kirk Clarke. I test skills like this on [my YouTube channel](https://www.youtube.com/@kirkclarkebuilds).
+
 A skill is essentially a text file of instructions an AI can read before it answers. A lot of them get shared with big claims, and I wanted a way to check for myself. So this does two things:
 
 1. **Is it safe?** It scans every file in the skill and shows you anything worth a closer look, like scripts, downloads, or something reading your passwords or keys. It never runs what's inside.
 2. **Does it help?** It gives your own prompts to each AI model twice, with the skill and without it. Then you pick the better answer without knowing which is which.
 
-This is the tester from my YouTube series, [Skill or Skip](https://www.youtube.com/@kirkclarkebuilds). The prompts and results from each video are in [`videos/`](videos/).
+This is the tester from my Skill or Skip videos. The prompts and results from each video are in [`videos/`](videos/).
 
 | Video | Skill | How it went |
 |---|---|---|

@@ -1,5 +1,7 @@
 # Video 1: anti-ai-writing
 
+A Skill or Skip test by [Kirk Clarke](https://www.youtube.com/@kirkclarkebuilds).
+
 The skill: [`anti-ai-writing`](https://github.com/artemnovitckii/content-skills/tree/1c6e909c975b15d80f6ffcb0e2b60904b7da6656/anti-ai-writing) by Artem Novitckii, MIT license. I found it through an Instagram post by @phanik.ig.
 
 It's one of five skills that are meant to work together. The author's full pass is `storytelling` and `viral-hooks` first, then `dumbify`, then this one as the final filter, all in your own voice with `voice-dna`. I only tested this one by itself, so the full set could do better.
