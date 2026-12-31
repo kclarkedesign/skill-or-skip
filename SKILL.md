@@ -7,11 +7,12 @@ description: >
   Gemini, Grok or Copilot models using your existing plans (or API keys) and builds a blind side-by-side report with a verdict,
   cost and speed per model.
 argument-hint: "<github-url or path> [models...]"
+license: MIT
 ---
 
 # Skill or Skip
 
-By Kirk Clarke ([YouTube](https://www.youtube.com/@kirkclarkebuilds), [source](https://github.com/kclarkedesign/skill-or-skip)).
+By Kirk Clarke ([YouTube](https://www.youtube.com/@kirkclarkebuilds), [source](https://github.com/kclarkedesign/skill-or-skip)). Copyright (c) 2026 Kirk Clarke, MIT license.
 
 Answer two questions about a skill before it goes anywhere near a real project: **is it safe**, and **does it actually help, and on which model**. Models change every few months, so the second question has no permanent answer; this keeps the test so it can be re-run when a new one ships.
 

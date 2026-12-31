@@ -9,7 +9,7 @@
 2. Every .json file parses.
 3. No published file holds a real home-folder path or something shaped like a key.
 4. Each video's report.html matches what report.py makes from its results.json.
-5. Every script starts with the copyright and license lines.
+5. Every script starts with the copyright and license lines, and SKILL.md and WINDOWS.md carry the copyright line.
 """
 from __future__ import annotations
 
@@ -40,6 +40,8 @@ def main() -> int:
         text = path.read_text(encoding="utf-8", errors="replace")
         if path.suffix in {".py", ".ps1"} and not all(s in text[:400] for s in ("Kirk Clarke", "Copyright (c)", "SPDX-License-Identifier: MIT")):
             problems.append(f"{name}: missing the copyright and license lines at the top")
+        if name in {"SKILL.md", "WINDOWS.md"} and "Copyright (c) 2026 Kirk Clarke" not in text:
+            problems.append(f"{name}: missing the copyright line")
         if path.suffix == ".json":
             try:
                 json.loads(text)

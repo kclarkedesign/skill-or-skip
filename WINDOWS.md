@@ -1,5 +1,7 @@
 # Running skill-or-skip on Windows
 
+Part of [Skill or Skip](https://github.com/kclarkedesign/skill-or-skip) by [Kirk Clarke](https://www.youtube.com/@kirkclarkebuilds). Copyright (c) 2026 Kirk Clarke, MIT license.
+
 Lessons from the first real runs on a Windows 11 laptop (December 2026). The scripts already handle the code-side ones; the setup ones are things you do once.
 
 ## How the work is split
