@@ -361,6 +361,23 @@ def test_commit_txt_beats_a_git_lab_but_not_a_skills_own_git(tmp: Path) -> None:
     assert run.source_of(clone)["commit"] == clone_commit, run.source_of(clone)
 
 
+def test_stops_when_no_model_answered(tmp: Path) -> None:
+    """An expired sign-in fails every answer. Say so and stop, instead of grading nothing and building an empty report."""
+    if not shutil.which("git"):
+        print("  (skipped: git not found)", end="")
+        return
+    (tmp / "tests.json").write_text(json.dumps({"commands": {"broken": "git not-a-real-command {prompt}"},
+                                                "cases": [{"id": "c1", "prompt": "Say hi", "checks": []}]}), encoding="utf-8")
+    out = tmp / "out"
+    cp = subprocess.run([sys.executable, HERE / "run.py", "--skill", make_skill(tmp, "demo"), "--tests", tmp / "tests.json",
+                         "--out", out, "--models", "cmd:broken:default"], capture_output=True, text=True)
+    assert cp.returncode == 1 and "No model answered" in cp.stderr and "Next, grade" not in cp.stderr, cp.stderr
+    saved = (out / "results.json").read_bytes()
+    cp = subprocess.run([sys.executable, HERE / "grade.py", out, "--judge", "dry-run:j"], capture_output=True, text=True)
+    assert cp.returncode == 1 and "no real answers" in cp.stderr and "not-a-real-command" in cp.stderr, cp.stderr
+    assert (out / "results.json").read_bytes() == saved, "grade changed a run it refused"
+
+
 def test_labels_describe_instead_of_ordering(tmp: Path) -> None:
     rows = {tone: {"name": tone, "tone": tone} for tone in ("good", "bad", "neutral", "none")}
     headlines = [report.headline([rows[t] for t in mix]) for mix in (["good"], ["good", "bad"], ["bad"], ["neutral"], ["bad", "neutral"], ["none"])]

@@ -10,7 +10,7 @@ The version comes from the git tag, so a release needs no version-bump pull requ
 
 Version numbers: the last number for fixes and small additions (0.1.0 to 0.1.1), the middle one for a notable new capability (0.1 to 0.2).
 
-If a release was created from the wrong commit, delete the release and its tag (Code, Tags), then create it again. A tag that never reached PyPI can be reused. A version that did reach PyPI can't be, even after deleting it.
+If a release was created from the wrong commit, fix it with the next version number. The *Lock release tags* rule stops a `v` tag from being moved or deleted, and PyPI never accepts the same version twice.
 
 ## One-time setup on PyPI
 
