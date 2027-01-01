@@ -13,7 +13,7 @@ This is the tester from my Skill or Skip videos. The prompts and results from ea
 
 | Video | Skill | How it went |
 |---|---|---|
-| 1 | [`anti-ai-writing`](videos/01-anti-ai-writing/) by Artem Novitckii | Mostly a coin flip |
+| [1. I tested a viral Claude skill on 7 AI models](https://youtu.be/EvHrK9EF8l0) | [`anti-ai-writing`](videos/01-anti-ai-writing/) by Artem Novitckii | Mostly a coin flip |
 
 ## What you need
 
