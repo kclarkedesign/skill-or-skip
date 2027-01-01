@@ -161,8 +161,12 @@ def main() -> int:
     }
     (out / "results.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
     failed = sum("error" in r for r in runs)
+    if failed == len(runs):
+        print(f"\nNo model answered, so there's nothing to grade. Fix the error above (often a sign-in), then run this again "
+              f"with a new --out folder. The errors are saved in {out / 'results.json'}.", file=sys.stderr)
+        return 1
     print(f"\nWrote {out / 'results.json'} ({failed} failed). Next, grade: {out}", file=sys.stderr)
-    return 1 if failed == len(runs) else 0
+    return 0
 
 
 if __name__ == "__main__":

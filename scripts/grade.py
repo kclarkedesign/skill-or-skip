@@ -138,6 +138,12 @@ def main() -> int:
             row["checks"] = [{**c, **run_check(c, row["output"])} for c in cases[row["case"]].get("checks", [])]
             row["no_answer"] = not_an_answer(row["output"])
 
+    # A finished run isn't always a run that worked. Stop here instead of building a report with nothing in it.
+    if not any("output" in row and not row["no_answer"] for row in results["runs"]):
+        errors = list(dict.fromkeys(row["error"] for row in results["runs"] if "error" in row))
+        raise SystemExit("There are no real answers in this run, so there's nothing to grade. Fix the problem and run it again with a new --out folder."
+                         + "".join(f"\n  {e}" for e in errors[:3]))
+
     register_commands(tests.get("commands", {}))
     judge = None if args.no_judge else (args.judge or tests.get("judge"))
     # SKILL.md says to grade once per judge family. Keep the previous judge's verdicts so report.py can show where
@@ -178,7 +184,9 @@ def main() -> int:
 
         with ThreadPoolExecutor(4) as pool:
             results["judgments"] = list(pool.map(judge_pair, pairs))
-        print(f"Judged {len(pairs)} pairs with {judge}", file=sys.stderr)
+        errors = [j["error"] for j in results["judgments"] if "error" in j]
+        print(f"Judged {len(pairs) - len(errors)} of {len(pairs)} pairs with {judge}"
+              + (f". The rest failed: {errors[0]}" if errors else ""), file=sys.stderr)
 
     path.write_text(json.dumps(results, indent=2), encoding="utf-8")
     print(f"Graded {path}. Next, report: {args.run_dir}", file=sys.stderr)
