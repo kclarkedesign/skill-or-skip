@@ -1,0 +1,15 @@
+# Groups for GitHub's "Generate release notes" button, by PR label.
+# Labels are added automatically from the files a PR changes (.github/labeler.yml).
+# A PR goes in the first group whose label it has, so code changes win over "ci".
+changelog:
+  categories:
+    - title: Tester
+      labels: [tester]
+    - title: Videos and results
+      labels: [videos]
+    - title: Docs
+      labels: [docs]
+    - title: Maintenance
+      labels: [ci]
+    - title: Other changes
+      labels: ["*"]

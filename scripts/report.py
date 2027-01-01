@@ -14,6 +14,7 @@ you know which one had the skill. "Reveal" shows the labels, checks and judge ve
 """
 from __future__ import annotations
 
+import argparse
 import html
 import json
 import re
@@ -470,10 +471,9 @@ def build_page(results: dict) -> str:
 def main() -> int:
     for stream in (sys.stdout, sys.stderr):
         stream.reconfigure(encoding="utf-8", errors="replace")  # Windows consoles default to cp1252
-    if len(sys.argv) != 2:
-        print(__doc__, file=sys.stderr)
-        return 2
-    run_dir = Path(sys.argv[1])
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("run_dir", type=Path, help="the folder run wrote, after grade")
+    run_dir = ap.parse_args().run_dir
     out = run_dir / "report.html"
     out.write_text(build_page(json.loads((run_dir / "results.json").read_text(encoding="utf-8"))), encoding="utf-8")
     print(out)

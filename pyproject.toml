@@ -1,0 +1,54 @@
+# The `skill-or-skip` command: scripts/ and examples/ packaged under one name.
+# The repo also works without installing anything (python3 scripts/run.py ...).
+[project]
+name = "skill-or-skip"
+dynamic = ["version"]
+description = "Test AI skills before you install them: a safety scan, then a blind test with and without the skill."
+readme = "docs/pypi.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Kirk Clarke" }]
+keywords = ["ai-skills", "agent-skills", "claude", "claude-code", "evaluation", "blind-test", "ai-safety"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: End Users/Desktop",
+  "Programming Language :: Python :: 3",
+  "Topic :: Software Development :: Testing",
+]
+dependencies = []
+
+[project.scripts]
+skill-or-skip = "skill_or_skip.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/kclarkedesign/skill-or-skip"
+Videos = "https://www.youtube.com/@kirkclarkebuilds"
+Issues = "https://github.com/kclarkedesign/skill-or-skip/issues"
+
+[build-system]
+requires = ["hatchling>=1.27", "hatch-vcs>=0.4"]
+build-backend = "hatchling.build"
+
+# The version comes from the git tag (v0.1.0 -> 0.1.0), so a release needs no version bump:
+# create the GitHub release and the publish workflow builds that version.
+[tool.hatch.version]
+source = "vcs"
+
+[tool.hatch.version.raw-options]
+local_scheme = "no-local-version"  # PyPI refuses "+local" versions
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/skill_or_skip"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"scripts/providers.py" = "skill_or_skip/scripts/providers.py"
+"scripts/scan.py" = "skill_or_skip/scripts/scan.py"
+"scripts/run.py" = "skill_or_skip/scripts/run.py"
+"scripts/grade.py" = "skill_or_skip/scripts/grade.py"
+"scripts/report.py" = "skill_or_skip/scripts/report.py"
+"examples" = "skill_or_skip/examples"
+
+[tool.hatch.build.targets.sdist]
+include = ["/src/skill_or_skip", "/scripts", "/examples", "/docs/pypi.md", "/LICENSE"]

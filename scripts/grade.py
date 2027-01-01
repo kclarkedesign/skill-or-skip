@@ -181,7 +181,7 @@ def main() -> int:
         print(f"Judged {len(pairs)} pairs with {judge}", file=sys.stderr)
 
     path.write_text(json.dumps(results, indent=2), encoding="utf-8")
-    print(f"Graded {path}. Next: report.py {args.run_dir}", file=sys.stderr)
+    print(f"Graded {path}. Next, report: {args.run_dir}", file=sys.stderr)
     return 0
 
 

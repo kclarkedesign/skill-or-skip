@@ -55,6 +55,20 @@ That's 36 answers and up to 24 judge calls, and they count toward your plan's li
 
 To test your own prompts, copy a file from [`examples/`](examples/) and change the prompts to things you'd actually write. [`SKILL.md`](SKILL.md) lists every model you can use and how to sign in to each one.
 
+## Or install it as a command
+
+If you have [uv](https://docs.astral.sh/uv/), you can skip the download and use `uvx skill-or-skip` instead:
+
+```bash
+uvx skill-or-skip example
+uvx skill-or-skip scan path/to/skill
+uvx skill-or-skip run --skill path/to/skill --tests my-skill.tests.json --out runs/first
+uvx skill-or-skip grade runs/first --judge codex:default
+uvx skill-or-skip report runs/first
+```
+
+`example` saves a tests file for you to change. `pip install skill-or-skip` works too.
+
 ## Or have Claude run it
 
 The tester is also a skill. Put this folder in `~/.claude/skills/skill-or-skip` and ask Claude Code to "test this skill before I install it" with a link. Read through it first, same as you would with anyone else's.

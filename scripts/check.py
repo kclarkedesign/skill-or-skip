@@ -29,7 +29,7 @@ PRIVATE = re.compile(r"(?:[A-Za-z]:(?:\\{1,2}|/)Users(?:\\{1,2}|/)|/home/|/Users
 
 
 def files() -> list[Path]:
-    skip = {".git", "__pycache__", "runs", "skill-or-skip-runs"}
+    skip = {".git", "__pycache__", "runs", "skill-or-skip-runs", "dist", ".venv"}
     return [p for p in sorted(ROOT.rglob("*")) if p.is_file() and not skip & set(p.relative_to(ROOT).parts)]
 
 
@@ -38,7 +38,7 @@ def main() -> int:
     for path in files():
         name = path.relative_to(ROOT).as_posix()
         text = path.read_text(encoding="utf-8", errors="replace")
-        if path.suffix in {".py", ".ps1"} and not all(s in text[:400] for s in ("Kirk Clarke", "Copyright (c)", "SPDX-License-Identifier: MIT")):
+        if path.suffix in {".py", ".ps1", ".sh"} and not all(s in text[:400] for s in ("Kirk Clarke", "Copyright (c)", "SPDX-License-Identifier: MIT")):
             problems.append(f"{name}: missing the copyright and license lines at the top")
         if name in {"SKILL.md", "WINDOWS.md"} and "Copyright (c) 2026 Kirk Clarke" not in text:
             problems.append(f"{name}: missing the copyright line")
