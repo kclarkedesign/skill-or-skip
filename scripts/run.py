@@ -161,7 +161,7 @@ def main() -> int:
     }
     (out / "results.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
     failed = sum("error" in r for r in runs)
-    print(f"\nWrote {out / 'results.json'} ({failed} failed). Next: grade.py {out}", file=sys.stderr)
+    print(f"\nWrote {out / 'results.json'} ({failed} failed). Next, grade: {out}", file=sys.stderr)
     return 1 if failed == len(runs) else 0
 
 

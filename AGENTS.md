@@ -7,6 +7,8 @@ Skill or Skip is made by [Kirk Clarke](https://www.youtube.com/@kirkclarkebuilds
 - Changes go through a pull request. The owner merges.
 - Run `python3 scripts/check.py` before pushing. It calls no models.
 - Every script starts with the copyright and license lines (copy them from any file in `scripts/`).
+- `src/skill_or_skip/` is only the `skill-or-skip` command. The work happens in `scripts/`, which also has to run without installing anything.
+- To release, follow `docs/releasing.md`. Only the owner publishes.
 - Standard library only, Python 3.10 and up.
 - Everything here is public. No keys, logs, home-folder paths or other private details.
 - Don't copy a tested skill into this repo. Link to the author's repo at the commit that was tested.

@@ -1,0 +1,14 @@
+# Keeps the GitHub Actions versions current. One grouped PR a month, labelled ci so it
+# lands under Maintenance in the release notes. The tester itself has no dependencies.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+    labels: [ci]
+    commit-message:
+      prefix: ci
